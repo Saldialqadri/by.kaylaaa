@@ -41,7 +41,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div class="sm:col-span-2">
                     <label class="block text-xs font-semibold text-gray-600 mb-1">Kota / Kabupaten</label>
-                    <input type="text" name="kota" value="{{ old('kota', $kota) }}" class="w-full bg-[#F6F4EE] border border-[#E2DDD0] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#0F3325]">
+                    <input id="profile-kota" type="text" name="kota" value="{{ old('kota', $kota) }}" class="w-full bg-[#F6F4EE] border border-[#E2DDD0] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#0F3325]">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-gray-600 mb-1">Kode Pos</label>
@@ -51,8 +51,10 @@
 
             <div>
                 <label class="block text-xs font-semibold text-gray-600 mb-1">Alamat Lengkap</label>
-                <textarea name="alamat" rows="2" class="w-full bg-[#F6F4EE] border border-[#E2DDD0] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#0F3325]">{{ old('alamat', $alamat) }}</textarea>
+                <textarea id="profile-alamat" name="alamat" rows="2" class="w-full bg-[#F6F4EE] border border-[#E2DDD0] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#0F3325]">{{ old('alamat', $alamat) }}</textarea>
             </div>
+
+            <x-map-picker target-id="profile-alamat" kota-id="profile-kota" />
 
             <div class="border-t border-[#F0ECE1] pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>

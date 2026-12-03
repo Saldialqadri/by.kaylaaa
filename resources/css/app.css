@@ -15,10 +15,13 @@
 }
 
 @layer base {
+    html,
     body {
         background-color: #F6F4EE;
         color: #162920;
         font-family: var(--font-sans);
+        overflow-x: hidden;
+        scroll-behavior: smooth;
     }
 }
 

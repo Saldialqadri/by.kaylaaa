@@ -135,6 +135,15 @@ class LaporanController extends Controller
 
         $query = Pesanan::query()->when($penjualId !== null, fn ($q) => $q->where('penjual_id', $penjualId));
 
+        if ($request->filled('bulan')) {
+            $bulan = (string) $request->input('bulan');
+            if (preg_match('/^\d{4}-\d{2}$/', $bulan) === 1) {
+                [$tahun, $bln] = explode('-', $bulan);
+                $query->whereYear('tanggal_pesanan', (int) $tahun)
+                    ->whereMonth('tanggal_pesanan', (int) $bln);
+            }
+        }
+
         if ($request->filled('dari')) {
             $query->whereDate('tanggal_pesanan', '>=', (string) $request->input('dari'));
         }

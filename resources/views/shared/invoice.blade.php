@@ -8,8 +8,7 @@
 </head>
 <body class="bg-gray-100 p-4 sm:p-8 text-gray-900">
     <div class="max-w-3xl mx-auto bg-white rounded-2xl border border-gray-200 p-6 sm:p-10 shadow-sm print-clean space-y-6">
-        <div class="no-print flex items-center justify-between border-b border-gray-100 pb-4">
-            <a href="{{ url()->previous() }}" class="text-xs font-semibold text-[#0F3325] hover:underline">&larr; Kembali</a>
+        <div class="no-print flex items-center justify-end border-b border-gray-100 pb-4">
             <button onclick="window.print()" class="bg-[#0F3325] text-white text-xs font-semibold px-5 py-2 rounded-full cursor-pointer">
                 Cetak / Simpan PDF
             </button>

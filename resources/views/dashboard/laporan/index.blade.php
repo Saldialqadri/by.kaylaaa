@@ -9,6 +9,10 @@
     <div class="no-print bg-white rounded-2xl border border-[#ECE8DE] p-5 flex flex-wrap items-end justify-between gap-4">
         <form action="{{ route('dashboard.laporan.index') }}" method="GET" class="flex flex-wrap items-end gap-3">
             <div>
+                <label class="block text-xs font-semibold text-gray-500 mb-1">Pembukuan Bulan</label>
+                <input type="month" name="bulan" value="{{ request('bulan') }}" class="bg-[#F6F4EE] border border-[#E2DDD0] rounded-xl px-3 py-2 text-sm">
+            </div>
+            <div>
                 <label class="block text-xs font-semibold text-gray-500 mb-1">Dari Tanggal</label>
                 <input type="date" name="dari" value="{{ request('dari') }}" class="bg-[#F6F4EE] border border-[#E2DDD0] rounded-xl px-3 py-2 text-sm">
             </div>

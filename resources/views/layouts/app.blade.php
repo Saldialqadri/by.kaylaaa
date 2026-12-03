@@ -53,37 +53,55 @@
                 </button>
             </form>
 
-            {{-- Right Action Buttons --}}
-            <div class="flex items-center gap-2 sm:gap-2.5">
+            {{-- Right Action Buttons with Clear Icons --}}
+            <div class="flex items-center gap-2 shrink-0">
                 @auth
                     @if (auth()->user()->hasRole('admin', 'penjual'))
-                        <a href="{{ route('dashboard.index') }}" class="px-3.5 py-2 rounded-full bg-[#0F3325] hover:bg-[#164835] text-white text-xs font-semibold transition shadow-xs">
-                            Dashboard
+                        <a href="{{ route('dashboard.index') }}" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#0F3325] hover:bg-[#164835] text-white text-xs font-semibold transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z"/></svg>
+                            <span class="hidden sm:inline">Dashboard</span>
                         </a>
                     @else
-                        <a href="{{ route('pelanggan.pesanan.index') }}" class="px-3.5 py-2 rounded-full bg-[#F6F4EE] hover:bg-[#E8EFEA] border border-[#E2DDD0] text-[#0F3325] text-xs font-semibold transition">
-                            Pesanan Saya
+                        <a href="{{ route('pelanggan.pesanan.index') }}" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#F6F4EE] hover:bg-[#E8EFEA] border border-[#E2DDD0] text-[#0F3325] text-xs font-semibold transition" title="Pesanan Saya">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25Z"/></svg>
+                            <span class="hidden sm:inline">Pesanan</span>
                         </a>
                     @endif
                 @else
-                    <a href="{{ route('login') }}" class="px-4 py-2 rounded-full bg-[#0F3325] hover:bg-[#164835] text-white text-xs font-semibold transition shadow-xs">
-                        Masuk
+                    <a href="{{ route('login') }}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0F3325] hover:bg-[#164835] text-white text-xs font-semibold transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9"/></svg>
+                        <span>Masuk</span>
                     </a>
                 @endauth
 
-                <a href="{{ auth()->check() && auth()->user()->isPelanggan() ? route('wishlist.index') : route('login') }}" class="relative px-3.5 py-2 rounded-full bg-[#F6F4EE] hover:bg-[#E8EFEA] border border-[#E2DDD0] text-[#0F3325] text-xs font-semibold transition">
-                    <span>Wishlist</span>
+                <a href="{{ auth()->check() && auth()->user()->isPelanggan() ? route('wishlist.index') : route('login') }}" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#F6F4EE] hover:bg-[#E8EFEA] border border-[#E2DDD0] text-[#0F3325] text-xs font-semibold transition" title="Wishlist">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>
+                    <span class="hidden lg:inline">Wishlist</span>
                     @if ($globalWishlistCount > 0)
-                        <span class="ml-1 inline-flex items-center justify-center bg-[#0F3325] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">{{ $globalWishlistCount }}</span>
+                        <span class="bg-[#0F3325] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">{{ $globalWishlistCount }}</span>
                     @endif
                 </a>
 
-                <a href="{{ auth()->check() && auth()->user()->isPelanggan() ? route('keranjang.index') : route('login') }}" class="relative px-3.5 py-2 rounded-full bg-[#F6F4EE] hover:bg-[#E8EFEA] border border-[#E2DDD0] text-[#0F3325] text-xs font-semibold transition">
-                    <span>Keranjang</span>
+                <a href="{{ auth()->check() && auth()->user()->isPelanggan() ? route('keranjang.index') : route('login') }}" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#F6F4EE] hover:bg-[#E8EFEA] border border-[#E2DDD0] text-[#0F3325] text-xs font-semibold transition" title="Keranjang">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/></svg>
                     @if ($globalCartCount > 0)
-                        <span class="ml-1 inline-flex items-center justify-center bg-[#0F3325] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">{{ $globalCartCount }}</span>
+                        <span class="bg-[#0F3325] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">{{ $globalCartCount }}</span>
                     @endif
                 </a>
+
+                @auth
+                    <a href="{{ route('profile') }}" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#F6F4EE] hover:bg-[#E8EFEA] border border-[#E2DDD0] text-[#0F3325] text-xs font-semibold transition" title="Profil Saya">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg>
+                        <span class="hidden xl:inline">Profil</span>
+                    </a>
+                    <form method="POST" action="{{ route('logout') }}" class="inline">
+                        @csrf
+                        <button type="submit" title="Keluar" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-xs font-semibold transition cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9"/></svg>
+                            <span class="hidden sm:inline">Keluar</span>
+                        </button>
+                    </form>
+                @endauth
 
                 <button id="mobile-menu-btn" type="button" class="md:hidden px-3 py-2 rounded-full border border-[#E2DDD0] text-xs font-semibold text-[#0F3325] hover:bg-[#F6F4EE]" aria-label="Menu">
                     Menu
@@ -116,8 +134,7 @@
                     {{-- Horizontal Nav Links --}}
                     <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-700">
                         <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'text-[#0F3325] font-semibold border-b-2 border-[#0F3325] pb-0.5' : 'hover:text-[#0F3325]' }}">Beranda</a>
-                        <a href="{{ route('katalog') }}" class="{{ request()->routeIs('katalog') && !request('promo') && !request('kategori') ? 'text-[#0F3325] font-semibold border-b-2 border-[#0F3325] pb-0.5' : 'hover:text-[#0F3325]' }}">Katalog</a>
-                        <a href="{{ route('katalog', ['promo' => 1]) }}" class="{{ request('promo') ? 'text-[#0F3325] font-semibold border-b-2 border-[#0F3325] pb-0.5' : 'hover:text-[#0F3325]' }}">Promo</a>
+                        <a href="{{ route('katalog') }}" class="{{ request()->routeIs('katalog') ? 'text-[#0F3325] font-semibold border-b-2 border-[#0F3325] pb-0.5' : 'hover:text-[#0F3325]' }}">Katalog</a>
                         <a href="{{ route('katalog', ['kategori' => 'buket-wisuda']) }}" class="hover:text-[#0F3325]">Buket Wisuda</a>
                         <a href="{{ route('lacak-pesanan') }}" class="{{ request()->routeIs('lacak-pesanan') ? 'text-[#0F3325] font-semibold border-b-2 border-[#0F3325] pb-0.5' : 'hover:text-[#0F3325]' }}">Lacak Pesanan</a>
                         @auth
@@ -128,19 +145,14 @@
                     </nav>
                 </div>
 
-                @auth
-                    <div class="hidden md:flex items-center gap-2 text-xs">
-                        <a href="{{ route('profile') }}" class="px-3.5 py-1.5 rounded-full border border-[#E2DDD0] bg-[#F6F4EE] hover:border-[#0F3325] text-[#0F3325] font-semibold transition">Profil</a>
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button type="submit" class="px-3.5 py-1.5 rounded-full border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 font-semibold transition cursor-pointer">Keluar</button>
-                        </form>
-                    </div>
-                @else
-                    <div class="hidden md:flex items-center gap-2 text-xs">
+                <div class="hidden md:flex items-center gap-2 text-xs">
+                    <a href="https://wa.me/6281354774836" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-full bg-[#E8F3EC] hover:bg-[#D5E9DC] text-[#0F3325] font-semibold transition">
+                        Chat Penjual (WA)
+                    </a>
+                    @guest
                         <a href="{{ route('register') }}" class="px-4 py-1.5 rounded-full border border-[#0F3325]/30 hover:border-[#0F3325] text-[#0F3325] font-semibold transition">Daftar Akun</a>
-                    </div>
-                @endauth
+                    @endguest
+                </div>
             </div>
 
             {{-- Mobile Search & Drawer --}}
@@ -198,7 +210,8 @@
         @yield('content')
     </main>
 
-    {{-- Dark Green Footer --}}
+    {{-- Dark Green Footer (Hidden on Profile Page for Clean Layout) --}}
+    @if (!request()->routeIs('profile'))
     <footer class="no-print bg-[#0F3325] text-[#E6E2D6] mt-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
             <div class="lg:col-span-2 space-y-3">
@@ -212,9 +225,11 @@
                 <p class="text-sm text-[#C7D0CA] max-w-sm leading-relaxed">
                     Toko buket hadiah terpercaya di Makassar, Nipa-Nipa (Antang). Menyediakan buket uang, buket wisuda, buket cokelat, dan hampers custom dengan kualitas terbaik.
                 </p>
-                <p class="text-xs text-[#DCE3B8]">
-                    WhatsApp: 0852-9988-7766 &bull; Makassar, Sulawesi Selatan
-                </p>
+                <div class="flex flex-wrap items-center gap-3 text-xs text-[#DCE3B8]">
+                    <a href="https://wa.me/6281354774836" target="_blank" rel="noopener" class="hover:underline">WhatsApp: 0813-5477-4836</a>
+                    <span>&bull;</span>
+                    <a href="https://instagram.com/by.kaylaaa_" target="_blank" rel="noopener" class="hover:underline">IG: @by.kaylaaa_</a>
+                </div>
             </div>
 
             <div>
@@ -263,6 +278,7 @@
             </div>
         </div>
     </footer>
+    @endif
 
 </body>
 </html>

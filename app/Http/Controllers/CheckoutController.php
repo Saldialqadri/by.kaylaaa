@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\CheckoutRequest;
+use App\Models\DetailKeranjang;
 use App\Models\DetailPesanan;
 use App\Models\Keranjang;
 use App\Models\Pembayaran;
@@ -10,6 +11,7 @@ use App\Models\Penjual;
 use App\Models\Pesanan;
 use App\Models\Produk;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -17,6 +19,38 @@ use Illuminate\View\View;
 
 class CheckoutController extends Controller
 {
+    public function direct(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'produk_id' => ['required', 'exists:produk,id'],
+            'jumlah' => ['nullable', 'integer', 'min:1', 'max:50'],
+            'catatan_item' => ['nullable', 'string', 'max:255'],
+        ]);
+
+        $produk = Produk::query()->where('is_active', true)->findOrFail($validated['produk_id']);
+        $qty = (int) ($validated['jumlah'] ?? 1);
+
+        if ($produk->stok < $qty) {
+            return back()->with('error', 'Maaf, stok produk "' . $produk->nama_produk . '" tidak mencukupi.');
+        }
+
+        $pelanggan = Auth::user()->pelanggan;
+        $keranjang = Keranjang::query()->firstOrCreate(['pelanggan_id' => $pelanggan->id]);
+
+        DetailKeranjang::query()->updateOrCreate(
+            [
+                'keranjang_id' => $keranjang->id,
+                'produk_id' => $produk->id,
+            ],
+            [
+                'jumlah' => $qty,
+                'harga_satuan' => $produk->hargaEfektif(),
+                'catatan_item' => $validated['catatan_item'] ?? null,
+            ]
+        );
+
+        return redirect()->route('checkout.index');
+    }
     public function index(): View|RedirectResponse
     {
         $pelanggan = Auth::user()->pelanggan;
@@ -109,12 +143,15 @@ class CheckoutController extends Controller
                 $line['produk']->increment('jumlah_terjual', $line['jumlah']);
             }
 
+            $isCod = $validated['metode_pembayaran'] === Pembayaran::METODE_COD;
+
             Pembayaran::query()->create([
                 'pesanan_id' => $pesanan->id,
                 'kode_pembayaran' => 'PAY-' . now()->format('Ymd') . '-' . strtoupper(Str::random(5)),
                 'metode_pembayaran' => $validated['metode_pembayaran'],
                 'jumlah_bayar' => $total,
-                'status_pembayaran' => Pembayaran::STATUS_MENUNGGU,
+                'status_pembayaran' => $isCod ? Pembayaran::STATUS_LUNAS : Pembayaran::STATUS_MENUNGGU,
+                'catatan_verifikasi' => $isCod ? 'COD (Bayar di Tempat) — langsung diproses.' : null,
             ]);
 
             $keranjang->detailKeranjang()->delete();

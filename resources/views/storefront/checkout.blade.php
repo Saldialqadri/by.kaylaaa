@@ -30,13 +30,15 @@
 
                 <div>
                     <label class="block text-xs font-semibold text-gray-600 mb-1">Kota / Kabupaten Tujuan *</label>
-                    <input type="text" name="kota_pengiriman" value="{{ old('kota_pengiriman', $pelanggan->kota ?? 'Makassar') }}" required class="w-full bg-[#F6F4EE] border border-[#E2DDD0] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#0F3325]">
+                    <input id="checkout-kota" type="text" name="kota_pengiriman" value="{{ old('kota_pengiriman', $pelanggan->kota ?? 'Makassar') }}" required class="w-full bg-[#F6F4EE] border border-[#E2DDD0] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#0F3325]">
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-gray-600 mb-1">Alamat Lengkap Pengiriman *</label>
-                    <textarea name="alamat_pengiriman" rows="3" required placeholder="Nama jalan, nomor rumah, patokan, kelurahan/kecamatan..." class="w-full bg-[#F6F4EE] border border-[#E2DDD0] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#0F3325]">{{ old('alamat_pengiriman', $pelanggan->alamat) }}</textarea>
+                    <textarea id="checkout-alamat" name="alamat_pengiriman" rows="3" required placeholder="Nama jalan, nomor rumah, patokan, kelurahan/kecamatan..." class="w-full bg-[#F6F4EE] border border-[#E2DDD0] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#0F3325]">{{ old('alamat_pengiriman', $pelanggan->alamat) }}</textarea>
                 </div>
+
+                <x-map-picker target-id="checkout-alamat" kota-id="checkout-kota" />
 
                 <div>
                     <label class="block text-xs font-semibold text-gray-600 mb-1">Catatan Pembeli / Isi Kartu Ucapan (Opsional)</label>

@@ -27,9 +27,9 @@
         @php
             $steps = [
                 'menunggu_pembayaran' => 'Menunggu Bayar',
-                'diproses' => 'Dirangkai / Diproses',
-                'dikirim' => 'Dalam Pengiriman',
-                'selesai' => 'Selesai Diterima',
+                'diproses' => 'Diproses',
+                'dikirim' => 'Dikirim',
+                'selesai' => 'Selesai',
             ];
             $keys = array_keys($steps);
             $currentIndex = array_search($pesanan->status_pesanan, $keys, true);
@@ -50,6 +50,10 @@
             @if ($pesanan->status_pesanan === 'dibatalkan')
                 <div class="bg-red-50 border border-red-200 text-red-700 p-4 rounded-xl text-sm font-medium">
                     Pesanan ini telah dibatalkan.
+                </div>
+            @elseif ($pesanan->status_pesanan === 'selesai')
+                <div class="bg-[#E8F3EC] border border-[#0F3325]/25 text-[#0F3325] p-4 rounded-xl text-sm font-bold">
+                    Pesanan Selesai — Terima kasih telah berbelanja di by.kaylaaa E.Craft.
                 </div>
             @else
                 <div class="flex flex-wrap gap-3">

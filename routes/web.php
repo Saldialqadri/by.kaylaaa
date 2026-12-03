@@ -47,6 +47,7 @@ Route::middleware(['auth', 'role:pelanggan'])->group(function (): void {
     Route::post('/wishlist/{produk}', [WishlistController::class, 'toggle'])->name('wishlist.toggle');
 
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
+    Route::post('/checkout/langsung', [CheckoutController::class, 'direct'])->name('checkout.direct');
     Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
 
     Route::get('/pesanan-saya', [PelangganPesananController::class, 'index'])->name('pelanggan.pesanan.index');

@@ -54,13 +54,13 @@
             </nav>
         </div>
 
-        <div class="p-5 border-t border-white/10 space-y-2 text-xs">
-            <a href="{{ route('home') }}" class="block text-center bg-[#DCE3B8] text-[#0F3325] font-semibold py-2 rounded-full hover:bg-[#CDD6A3] transition">
+        <div class="p-5 border-t border-white/10 space-y-2.5 text-xs">
+            <a href="{{ route('home') }}" class="block text-center bg-[#DCE3B8] text-[#0F3325] font-semibold py-2.5 rounded-full hover:bg-[#CDD6A3] transition">
                 Lihat Etalase Toko
             </a>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <button type="submit" class="w-full text-center text-[#C7D0CA] hover:text-white py-1.5 cursor-pointer">
+                <button type="submit" class="w-full text-center bg-red-600 hover:bg-red-700 text-white font-semibold py-2.5 rounded-full transition cursor-pointer">
                     Keluar ({{ auth()->user()->name }})
                 </button>
             </form>
@@ -84,9 +84,15 @@
                     <a href="{{ route('dashboard.pesanan.index') }}" class="px-2.5 py-1 rounded-lg bg-[#F6F4EE]">Pesanan</a>
                     <a href="{{ route('dashboard.laporan.index') }}" class="px-2.5 py-1 rounded-lg bg-[#F6F4EE]">Laporan</a>
                 </div>
-                <a href="{{ route('profile') }}" class="px-3 py-1.5 rounded-full bg-[#F6F4EE] text-[#0F3325] font-semibold">
+                <a href="{{ route('profile') }}" class="px-3.5 py-1.5 rounded-full bg-[#F6F4EE] border border-[#E2DDD0] text-[#0F3325] font-semibold">
                     {{ auth()->user()->name }} ({{ auth()->user()->role?->nama_role }})
                 </a>
+                <form method="POST" action="{{ route('logout') }}" class="inline">
+                    @csrf
+                    <button type="submit" class="px-3.5 py-1.5 rounded-full bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 font-semibold transition cursor-pointer">
+                        Keluar
+                    </button>
+                </form>
             </div>
         </header>
 

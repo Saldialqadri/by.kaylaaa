@@ -70,7 +70,7 @@
         </div>
     </div>
 
-    {{-- Price + Add to cart circular button --}}
+    {{-- Price + Direct Checkout & Add to Cart --}}
     <div class="flex items-center justify-between gap-2 pt-1">
         <div>
             <div class="text-sm sm:text-base font-bold {{ $adaDiskon ? 'text-[#C2412D]' : 'text-[#0F3325]' }}">
@@ -85,21 +85,35 @@
 
         @auth
             @if (auth()->user()->isPelanggan())
-                <form method="POST" action="{{ route('keranjang.store') }}">
-                    @csrf
-                    <input type="hidden" name="produk_id" value="{{ $produk->id }}">
-                    <input type="hidden" name="jumlah" value="1">
-                    <button
-                        type="submit"
-                        @disabled($produk->stok <= 0)
-                        title="Tambah ke Keranjang"
-                        class="w-9 h-9 rounded-full bg-[#0F3325] hover:bg-[#164835] disabled:bg-gray-300 text-white flex items-center justify-center transition shadow-xs cursor-pointer"
-                    >
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
-                        </svg>
-                    </button>
-                </form>
+                <div class="flex items-center gap-1.5">
+                    <form method="POST" action="{{ route('checkout.direct') }}">
+                        @csrf
+                        <input type="hidden" name="produk_id" value="{{ $produk->id }}">
+                        <input type="hidden" name="jumlah" value="1">
+                        <button
+                            type="submit"
+                            @disabled($produk->stok <= 0)
+                            class="px-3 py-1.5 rounded-full bg-[#E8EFEA] hover:bg-[#D5E4DA] disabled:bg-gray-200 text-[#0F3325] text-xs font-semibold transition cursor-pointer"
+                        >
+                            Beli
+                        </button>
+                    </form>
+                    <form method="POST" action="{{ route('keranjang.store') }}">
+                        @csrf
+                        <input type="hidden" name="produk_id" value="{{ $produk->id }}">
+                        <input type="hidden" name="jumlah" value="1">
+                        <button
+                            type="submit"
+                            @disabled($produk->stok <= 0)
+                            title="Tambah ke Keranjang"
+                            class="w-8 h-8 rounded-full bg-[#0F3325] hover:bg-[#164835] disabled:bg-gray-300 text-white flex items-center justify-center transition shadow-xs cursor-pointer"
+                        >
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
+                            </svg>
+                        </button>
+                    </form>
+                </div>
             @else
                 <a href="{{ route('produk.show', $produk->slug) }}" class="w-9 h-9 rounded-full bg-[#0F3325] hover:bg-[#164835] text-white flex items-center justify-center transition" title="Lihat Detail">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">

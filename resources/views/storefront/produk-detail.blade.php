@@ -123,11 +123,18 @@
                             </div>
 
                             <div class="flex flex-wrap gap-3">
-                                <button type="submit" @disabled($produk->stok <= 0) class="flex-1 bg-[#0F3325] hover:bg-[#164835] disabled:bg-gray-300 text-white font-semibold py-3 px-6 rounded-full transition cursor-pointer">
-                                    {{ $produk->stok > 0 ? '+ Tambah ke Keranjang' : 'Stok Sedang Habis' }}
+                                <button type="submit" @disabled($produk->stok <= 0) class="flex-1 bg-[#E8EFEA] hover:bg-[#D5E4DA] disabled:bg-gray-200 text-[#0F3325] font-semibold py-3 px-6 rounded-full transition cursor-pointer">
+                                    {{ $produk->stok > 0 ? '+ Keranjang' : 'Stok Habis' }}
+                                </button>
+                                <button type="submit" formaction="{{ route('checkout.direct') }}" @disabled($produk->stok <= 0) class="flex-1 bg-[#0F3325] hover:bg-[#164835] disabled:bg-gray-300 text-white font-semibold py-3 px-6 rounded-full transition cursor-pointer">
+                                    Beli Sekarang
                                 </button>
                             </div>
                         </form>
+
+                        <a href="https://wa.me/6281354774836?text={{ urlencode('Halo by.kaylaaa E.Craft, saya tertarik dengan produk: ' . $produk->nama_produk) }}" target="_blank" rel="noopener" class="block text-center w-full border border-[#0F3325]/25 hover:border-[#0F3325] text-[#0F3325] font-semibold py-2.5 px-5 rounded-full text-sm transition">
+                            Chat Penjual via WhatsApp
+                        </a>
 
                         <form method="POST" action="{{ route('wishlist.toggle', $produk) }}">
                             @csrf
