@@ -146,8 +146,13 @@
                 </div>
 
                 <div class="hidden md:flex items-center gap-2 text-xs">
-                    <a href="https://wa.me/6281354774836" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-full bg-[#E8F3EC] hover:bg-[#D5E9DC] text-[#0F3325] font-semibold transition">
-                        Chat Penjual (WA)
+                    <a href="https://wa.me/6281354774836" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#E8F3EC] hover:bg-[#D5E9DC] text-[#0F3325] font-semibold transition">
+                        <svg class="w-3.5 h-3.5 text-[#168A45]" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.8 14.12c-.25.7-1.44 1.34-2 1.42-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.93-4.3-5.08-4.5-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.38.79-.38.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.07.91 2.22.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.31-.13.61.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.66-.08.18-.2.76-.89.96-1.19.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.13.07.75-.18 1.45Z"/></svg>
+                        <span>Chat Penjual</span>
+                    </a>
+                    <a href="https://instagram.com/by.kaylaaa_" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FAF0F4] hover:bg-[#F4DFEA] border border-[#EED3E0] text-[#7A2048] font-semibold transition">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                        <span>@by.kaylaaa_</span>
                     </a>
                     @guest
                         <a href="{{ route('register') }}" class="px-4 py-1.5 rounded-full border border-[#0F3325]/30 hover:border-[#0F3325] text-[#0F3325] font-semibold transition">Daftar Akun</a>
