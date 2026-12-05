@@ -71,13 +71,13 @@
     </div>
 
     {{-- Price + Direct Checkout & Add to Cart --}}
-    <div class="flex items-center justify-between gap-2 pt-1">
-        <div>
-            <div class="text-sm sm:text-base font-bold {{ $adaDiskon ? 'text-[#C2412D]' : 'text-[#0F3325]' }}">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pt-1.5">
+        <div class="min-w-0">
+            <div class="text-sm sm:text-base font-bold whitespace-nowrap {{ $adaDiskon ? 'text-[#C2412D]' : 'text-[#0F3325]' }}">
                 {{ \App\Support\Format::rupiah($hargaEfektif) }}
             </div>
             @if ($adaDiskon)
-                <div class="text-[11px] text-gray-400 line-through">
+                <div class="text-[11px] text-gray-400 line-through whitespace-nowrap">
                     {{ \App\Support\Format::rupiah($produk->harga) }}
                 </div>
             @endif
@@ -85,20 +85,20 @@
 
         @auth
             @if (auth()->user()->isPelanggan())
-                <div class="flex items-center gap-1.5">
-                    <form method="POST" action="{{ route('checkout.direct') }}">
+                <div class="flex items-center gap-1.5 w-full sm:w-auto">
+                    <form method="POST" action="{{ route('checkout.direct') }}" class="flex-1 sm:flex-none">
                         @csrf
                         <input type="hidden" name="produk_id" value="{{ $produk->id }}">
                         <input type="hidden" name="jumlah" value="1">
                         <button
                             type="submit"
                             @disabled($produk->stok <= 0)
-                            class="px-3 py-1.5 rounded-full bg-[#E8EFEA] hover:bg-[#D5E4DA] disabled:bg-gray-200 text-[#0F3325] text-xs font-semibold transition cursor-pointer"
+                            class="w-full sm:w-auto px-3 py-1.5 rounded-full bg-[#E8EFEA] hover:bg-[#D5E4DA] disabled:bg-gray-200 text-[#0F3325] text-xs font-semibold transition cursor-pointer"
                         >
                             Beli
                         </button>
                     </form>
-                    <form method="POST" action="{{ route('keranjang.store') }}">
+                    <form method="POST" action="{{ route('keranjang.store') }}" class="shrink-0">
                         @csrf
                         <input type="hidden" name="produk_id" value="{{ $produk->id }}">
                         <input type="hidden" name="jumlah" value="1">
