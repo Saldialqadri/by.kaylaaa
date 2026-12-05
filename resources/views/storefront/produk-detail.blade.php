@@ -149,7 +149,7 @@
                     @endif
                 @else
                     <a href="{{ route('login') }}" class="block text-center bg-[#0F3325] hover:bg-[#164835] text-white font-semibold py-3 px-6 rounded-full transition">
-                        Masuk untuk Memesan Buket Ini
+                        Masuk Untuk Memesan
                     </a>
                 @endauth
 

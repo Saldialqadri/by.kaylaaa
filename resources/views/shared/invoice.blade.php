@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Invoice {{ $pesanan->kode_pesanan }} — by.kaylaaa E.Craft</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/brand/logo-kaylaaa.png') }}">
     @vite(['resources/css/app.css'])
 </head>
 <body class="bg-gray-100 p-4 sm:p-8 text-gray-900">
