@@ -6,7 +6,7 @@ use Illuminate\Http\UploadedFile;
 
 class ImageHelper
 {
-    public static function toDataUri(UploadedFile $file, int $maxWidth = 900, int $quality = 78): string
+    public static function toDataUri(UploadedFile $file, int $maxWidth = 720, int $quality = 72): string
     {
         $mime = $file->getMimeType() ?: 'image/jpeg';
         $raw = file_get_contents($file->getRealPath());
