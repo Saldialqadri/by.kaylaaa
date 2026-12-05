@@ -43,12 +43,12 @@
         </form>
 
         {{-- Demo Accounts Reference --}}
-        <div class="bg-[#FAF8F2] border border-[#ECE8DE] rounded-2xl p-4 text-xs space-y-1.5">
+        <!-- <div class="bg-[#FAF8F2] border border-[#ECE8DE] rounded-2xl p-4 text-xs space-y-1.5">
             <p class="font-bold text-[#0F3325]">Akun Demo Pengujian (Password: <code>password</code>)</p>
             <p><span class="font-semibold">Admin:</span> admin@kaylaacraft.id</p>
             <p><span class="font-semibold">Penjual:</span> penjual@kaylaacraft.id</p>
             <p><span class="font-semibold">Pelanggan:</span> pelanggan@kaylaacraft.id</p>
-        </div>
+        </div> -->
     </div>
 </div>
 @endsection
