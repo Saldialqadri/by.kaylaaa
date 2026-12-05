@@ -193,7 +193,7 @@
                 @if ($pesanan->pembayaran?->bukti_bayar)
                     <div class="space-y-1.5">
                         <p class="text-xs font-semibold text-gray-600">Bukti Pembayaran Terkirim:</p>
-                        <img src="{{ asset($pesanan->pembayaran->bukti_bayar) }}" alt="Bukti Pembayaran" class="w-full max-h-48 object-contain rounded-xl border border-[#E2DDD0] bg-[#FAF8F2]">
+                        <img src="{{ \App\Support\Format::imageUrl($pesanan->pembayaran->bukti_bayar) }}" alt="Bukti Pembayaran" class="w-full max-h-48 object-contain rounded-xl border border-[#E2DDD0] bg-[#FAF8F2]">
                         <p class="text-[11px] text-gray-500">Ref: {{ $pesanan->pembayaran->referensi_pembayaran }}</p>
                     </div>
                 @endif

@@ -37,10 +37,10 @@
                     @foreach ($produk->fotoProduk as $foto)
                         <button
                             type="button"
-                            onclick="document.getElementById('main-product-photo').src='{{ asset($foto->path_foto) }}'"
+                            onclick="document.getElementById('main-product-photo').src='{{ \App\Support\Format::imageUrl($foto->path_foto) }}'"
                             class="bg-[#F5F3EE] rounded-xl aspect-square p-2 border border-transparent hover:border-[#0F3325] transition cursor-pointer overflow-hidden"
                         >
-                            <img src="{{ asset($foto->path_foto) }}" alt="{{ $foto->alt_text }}" class="w-full h-full object-contain">
+                            <img src="{{ \App\Support\Format::imageUrl($foto->path_foto) }}" alt="{{ $foto->alt_text }}" class="w-full h-full object-contain">
                         </button>
                     @endforeach
                 </div>

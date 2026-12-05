@@ -8,6 +8,7 @@ use App\Models\FotoProduk;
 use App\Models\KategoriProduk;
 use App\Models\Penjual;
 use App\Models\Produk;
+use App\Support\ImageHelper;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -85,10 +86,10 @@ class ProdukController extends Controller
             ]);
 
             if ($request->hasFile('foto_utama')) {
-                $path = $request->file('foto_utama')->store('products', 'uploads');
+                $dataUri = ImageHelper::toDataUri($request->file('foto_utama'));
                 FotoProduk::query()->create([
                     'produk_id' => $produk->id,
-                    'path_foto' => 'uploads/' . $path,
+                    'path_foto' => $dataUri,
                     'alt_text' => $produk->nama_produk,
                     'is_utama' => true,
                     'urutan' => 1,
@@ -97,10 +98,10 @@ class ProdukController extends Controller
 
             if ($request->hasFile('foto_tambahan')) {
                 foreach ($request->file('foto_tambahan') as $idx => $file) {
-                    $path = $file->store('products', 'uploads');
+                    $dataUri = ImageHelper::toDataUri($file);
                     FotoProduk::query()->create([
                         'produk_id' => $produk->id,
-                        'path_foto' => 'uploads/' . $path,
+                        'path_foto' => $dataUri,
                         'alt_text' => $produk->nama_produk,
                         'is_utama' => false,
                         'urutan' => $idx + 2,
@@ -147,10 +148,10 @@ class ProdukController extends Controller
 
             if ($request->hasFile('foto_utama')) {
                 $produk->fotoProduk()->update(['is_utama' => false]);
-                $path = $request->file('foto_utama')->store('products', 'uploads');
+                $dataUri = ImageHelper::toDataUri($request->file('foto_utama'));
                 FotoProduk::query()->create([
                     'produk_id' => $produk->id,
-                    'path_foto' => 'uploads/' . $path,
+                    'path_foto' => $dataUri,
                     'alt_text' => $produk->nama_produk,
                     'is_utama' => true,
                     'urutan' => 1,
@@ -160,10 +161,10 @@ class ProdukController extends Controller
             if ($request->hasFile('foto_tambahan')) {
                 $nextOrder = ((int) $produk->fotoProduk()->max('urutan')) + 1;
                 foreach ($request->file('foto_tambahan') as $idx => $file) {
-                    $path = $file->store('products', 'uploads');
+                    $dataUri = ImageHelper::toDataUri($file);
                     FotoProduk::query()->create([
                         'produk_id' => $produk->id,
-                        'path_foto' => 'uploads/' . $path,
+                        'path_foto' => $dataUri,
                         'alt_text' => $produk->nama_produk,
                         'is_utama' => false,
                         'urutan' => $nextOrder + $idx,

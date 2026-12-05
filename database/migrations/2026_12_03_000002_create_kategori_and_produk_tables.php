@@ -52,7 +52,7 @@ return new class extends Migration
         Schema::create('foto_produk', function (Blueprint $table) {
             $table->id();
             $table->foreignId('produk_id')->constrained('produk')->cascadeOnDelete();
-            $table->string('path_foto', 255);
+            $table->longText('path_foto');
             $table->string('alt_text', 180)->nullable();
             $table->boolean('is_utama')->default(false);
             $table->unsignedInteger('urutan')->default(0);

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\SubmitPembayaranRequest;
 use App\Models\Pembayaran;
 use App\Models\Pesanan;
+use App\Support\ImageHelper;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -64,10 +65,10 @@ class PelangganPesananController extends Controller
             return back()->with('error', 'Pembayaran untuk pesanan ini sudah lunas.');
         }
 
-        $path = $request->file('bukti_bayar')->store('bukti-bayar', 'uploads');
+        $dataUri = ImageHelper::toDataUri($request->file('bukti_bayar'));
 
         $pesanan->pembayaran->update([
-            'bukti_bayar' => 'uploads/' . $path,
+            'bukti_bayar' => $dataUri,
             'referensi_pembayaran' => $request->validated('referensi_pembayaran'),
             'status_pembayaran' => Pembayaran::STATUS_MENUNGGU_VERIFIKASI,
             'tanggal_bayar' => now(),

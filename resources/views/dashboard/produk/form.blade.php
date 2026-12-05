@@ -78,7 +78,7 @@
                 <div class="flex flex-wrap gap-3">
                     @foreach ($produk->fotoProduk as $foto)
                         <div class="relative w-20 h-20 rounded-xl bg-[#F5F3EE] p-1 border {{ $foto->is_utama ? 'border-[#0F3325]' : 'border-[#E2DDD0]' }}">
-                            <img src="{{ asset($foto->path_foto) }}" alt="" class="w-full h-full object-contain">
+                            <img src="{{ \App\Support\Format::imageUrl($foto->path_foto) }}" alt="" class="w-full h-full object-contain">
                             @if ($foto->is_utama)
                                 <span class="absolute -top-2 -right-2 bg-[#0F3325] text-white text-[9px] px-1.5 py-0.5 rounded-full">Utama</span>
                             @endif

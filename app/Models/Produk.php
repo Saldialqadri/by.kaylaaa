@@ -121,11 +121,7 @@ class Produk extends Model
     {
         $utama = $this->fotoProduk->firstWhere('is_utama', true) ?? $this->fotoProduk->first();
 
-        if ($utama !== null) {
-            return asset($utama->path_foto);
-        }
-
-        return asset('images/banners/katalog-buket.png');
+        return \App\Support\Format::imageUrl($utama?->path_foto);
     }
 
     public function recalculateRating(): void

@@ -72,7 +72,7 @@ return new class extends Migration
             $table->string('metode_pembayaran', 30);
             $table->unsignedBigInteger('jumlah_bayar');
             $table->string('status_pembayaran', 30)->default('menunggu');
-            $table->string('bukti_bayar', 255)->nullable();
+            $table->longText('bukti_bayar')->nullable();
             $table->string('referensi_pembayaran', 100)->nullable();
             $table->timestamp('tanggal_bayar')->nullable();
             $table->foreignId('verified_by')->nullable()->constrained('users')->nullOnDelete();

@@ -85,7 +85,7 @@
                 </div>
 
                 @if ($hasProof)
-                    <img src="{{ asset($pembayaran->bukti_bayar) }}" alt="Bukti Bayar" class="w-full max-h-56 object-contain rounded-xl border border-[#E2DDD0] bg-[#FAF8F2]">
+                    <img src="{{ \App\Support\Format::imageUrl($pembayaran->bukti_bayar) }}" alt="Bukti Bayar" class="w-full max-h-56 object-contain rounded-xl border border-[#E2DDD0] bg-[#FAF8F2]">
                 @endif
 
                 @if ($isCod)

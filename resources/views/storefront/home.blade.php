@@ -15,15 +15,18 @@
             >
             <div class="absolute inset-0 bg-gradient-to-r from-[#EDEAE0] via-[#EDEAE0]/92 sm:via-[#EDEAE0]/72 to-transparent"></div>
 
-            {{-- Top-right Promo Ribbon Badge --}}
-            <div class="absolute top-0 right-6 sm:right-10 bg-[#0F3325] text-white px-4 py-4 rounded-b-2xl shadow-md text-center z-10">
+            {{-- Top-right Promo Ribbon Badge (Desktop/Tablet only so mobile stays clean) --}}
+            <div class="hidden sm:block absolute top-0 right-10 bg-[#0F3325] text-white px-4 py-4 rounded-b-2xl shadow-md text-center z-10">
                 <span class="block text-[10px] font-semibold tracking-widest uppercase text-[#DCE3B8]">Promo Spesial</span>
                 <span class="block text-[11px] uppercase tracking-wide mt-0.5 text-white/80">Hemat Hingga</span>
-                <span class="block text-2xl sm:text-3xl font-bold leading-none mt-0.5">25%</span>
+                <span class="block text-3xl font-bold leading-none mt-0.5">25%</span>
                 <span class="block text-[10px] tracking-widest uppercase text-[#DCE3B8] mt-0.5">OFF</span>
             </div>
 
-            <div class="relative z-10 px-6 sm:px-12 py-10 max-w-xl">
+            <div class="relative z-10 px-6 sm:px-12 py-8 sm:py-10 max-w-xl">
+                <span class="sm:hidden inline-block bg-[#0F3325] text-[#DCE3B8] text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+                    Promo Spesial &bull; Hemat Hingga 25%
+                </span>
                 <h1 data-split-words class="font-serif text-3xl sm:text-5xl font-bold text-[#0F3325] leading-[1.12] tracking-tight">
                     Sempurnakan Momen Istimewa
                 </h1>

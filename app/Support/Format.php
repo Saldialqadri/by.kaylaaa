@@ -19,4 +19,17 @@ class Format
 
         return $date->format('d M Y, H:i');
     }
+
+    public static function imageUrl(?string $path, string $fallback = 'images/banners/katalog-buket.png'): string
+    {
+        if ($path === null || $path === '') {
+            return asset($fallback);
+        }
+
+        if (str_starts_with($path, 'data:image/') || str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
+            return $path;
+        }
+
+        return asset($path);
+    }
 }
