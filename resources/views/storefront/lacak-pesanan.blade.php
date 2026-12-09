@@ -26,32 +26,60 @@
     @if ($pesanan !== null)
         <x-order-progress :pesanan="$pesanan" />
 
-        <div class="bg-white rounded-3xl border border-[#ECE8DE] p-6 sm:p-8 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#F0ECE1] pb-4">
-                <div>
-                    <p class="text-xs text-gray-500">Nomor Order</p>
-                    <h2 class="text-lg font-bold text-[#0F3325]">{{ $pesanan->kode_pesanan }}</h2>
-                    <p class="text-xs text-gray-500">{{ \App\Support\Format::tanggal($pesanan->tanggal_pesanan) }}</p>
-                </div>
-                <span class="px-4 py-1.5 rounded-full text-xs font-bold bg-[#F6F4EE] border border-[#E2DDD0] text-[#0F3325]">
-                    {{ $pesanan->pembayaran?->labelMetode() ?? '-' }}
-                </span>
-            </div>
-
-            <div class="space-y-3">
-                <h3 class="text-sm font-bold text-[#0F3325]">Ringkasan Item</h3>
-                @foreach ($pesanan->detailPesanan as $detail)
-                    <div class="flex items-center justify-between text-sm bg-[#FAF8F2] rounded-xl p-3">
-                        <span>{{ $detail->nama_produk_snapshot }} &times; {{ $detail->jumlah }}</span>
-                        <span class="font-semibold text-[#0F3325]">{{ \App\Support\Format::rupiah($detail->subtotal) }}</span>
+        @if ($pesanan->status_pesanan !== \App\Models\Pesanan::STATUS_SELESAI)
+            @php
+                $metode = $pesanan->pembayaran?->metode_pembayaran;
+                $isLunas = $pesanan->pembayaran?->status_pembayaran === \App\Models\Pembayaran::STATUS_LUNAS;
+            @endphp
+            <div class="bg-white rounded-3xl border border-[#ECE8DE] p-6 sm:p-8 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#F0ECE1] pb-4">
+                    <div>
+                        <p class="text-xs text-gray-500">Nomor Order</p>
+                        <h2 class="text-lg font-bold text-[#0F3325]">{{ $pesanan->kode_pesanan }}</h2>
+                        <p class="text-xs text-gray-500">{{ \App\Support\Format::tanggal($pesanan->tanggal_pesanan) }}</p>
                     </div>
-                @endforeach
-                <div class="flex items-center justify-between pt-2 border-t border-[#F0ECE1] text-base font-bold text-[#0F3325]">
-                    <span>Total Pembayaran ({{ $pesanan->pembayaran?->labelStatus() ?? '-' }})</span>
-                    <span>{{ \App\Support\Format::rupiah($pesanan->total_harga) }}</span>
+                    <span class="px-4 py-1.5 rounded-full text-xs font-bold bg-[#F6F4EE] border border-[#E2DDD0] text-[#0F3325]">
+                        {{ $pesanan->pembayaran?->labelMetode() ?? '-' }}
+                    </span>
                 </div>
+
+                <div class="space-y-3">
+                    <h3 class="text-sm font-bold text-[#0F3325]">Ringkasan Item</h3>
+                    @foreach ($pesanan->detailPesanan as $detail)
+                        <div class="flex items-center justify-between text-sm bg-[#FAF8F2] rounded-xl p-3">
+                            <span>{{ $detail->nama_produk_snapshot }} &times; {{ $detail->jumlah }}</span>
+                            <span class="font-semibold text-[#0F3325]">{{ \App\Support\Format::rupiah($detail->subtotal) }}</span>
+                        </div>
+                    @endforeach
+                    <div class="flex items-center justify-between pt-2 border-t border-[#F0ECE1] text-base font-bold text-[#0F3325]">
+                        <span>Total Pembayaran ({{ $pesanan->pembayaran?->labelStatus() ?? '-' }})</span>
+                        <span>{{ \App\Support\Format::rupiah($pesanan->total_harga) }}</span>
+                    </div>
+                </div>
+
+                @if ($metode === 'cod')
+                    <div class="bg-[#FAF8F2] border border-[#E2DDD0] rounded-2xl p-4 text-xs text-[#0F3325]">
+                        <strong>COD (Bayar di Tempat):</strong> Siapkan uang tunai sebesar <strong>{{ \App\Support\Format::rupiah($pesanan->total_harga) }}</strong> ketika kurir telah tiba.
+                    </div>
+                @elseif ($metode === 'qris')
+                    <div class="bg-[#FAF8F2] border border-[#E2DDD0] rounded-2xl p-4 text-xs text-[#0F3325]">
+                        @if ($isLunas)
+                            <strong>Pembayaran QRIS Lunas:</strong> Pembayaran Anda telah diverifikasi.
+                        @else
+                            <strong>Pembayaran QRIS:</strong> Silakan selesaikan pembayaran QRIS dan unggah bukti pembayaran pada halaman detail pesanan.
+                        @endif
+                    </div>
+                @elseif ($metode === 'transfer_bank')
+                    <div class="bg-[#FAF8F2] border border-[#E2DDD0] rounded-2xl p-4 text-xs text-[#0F3325]">
+                        @if ($isLunas)
+                            <strong>Pembayaran Transfer Bank Lunas:</strong> Pembayaran Anda telah diverifikasi.
+                        @else
+                            <strong>Pembayaran Transfer Bank:</strong> Silakan transfer sesuai nominal dan unggah bukti transfer pada halaman detail pesanan.
+                        @endif
+                    </div>
+                @endif
             </div>
-        </div>
+        @endif
     @endif
 </div>
 @endsection

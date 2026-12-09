@@ -85,9 +85,25 @@
                             </span>
                         @endif
                     </div>
-                    <p class="text-xs text-gray-600 mt-1">
-                        Stok tersedia: <strong class="text-[#0F3325]">{{ $produk->stok }} pcs</strong> &bull; Berat: {{ $produk->berat_gram }} gram
-                    </p>
+                    <div class="flex flex-wrap items-center gap-2 mt-2.5">
+                        @if ($produk->stok > 5)
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                                <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                                Stok Tersedia: {{ $produk->stok }} pcs
+                            </span>
+                        @elseif ($produk->stok > 0)
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
+                                <span class="w-2 h-2 rounded-full bg-amber-600"></span>
+                                Stok Terbatas: Sisa {{ $produk->stok }} pcs
+                            </span>
+                        @else
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-700">
+                                <span class="w-2 h-2 rounded-full bg-red-600"></span>
+                                Stok Habis
+                            </span>
+                        @endif
+                        <span class="text-xs text-gray-500">&bull; Berat: {{ $produk->berat_gram }} gram</span>
+                    </div>
                 </div>
 
                 <div class="space-y-2">

@@ -17,7 +17,7 @@ class Format
             return '-';
         }
 
-        return $date->format('d M Y, H:i');
+        return \Carbon\Carbon::instance($date)->timezone('Asia/Makassar')->format('d M Y, H:i') . ' WITA';
     }
 
     public static function imageUrl(?string $path, string $fallback = 'images/banners/katalog-buket.png'): string

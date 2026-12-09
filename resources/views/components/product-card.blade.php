@@ -49,10 +49,19 @@
             </a>
         </div>
 
-        {{-- Category & Title --}}
-        <p class="text-[11px] font-medium text-[#164835]/70 mb-0.5 truncate">
-            {{ $produk->kategori?->nama_kategori ?? 'Buket Spesial' }}
-        </p>
+        {{-- Category & Stock --}}
+        <div class="flex items-center justify-between gap-2 mb-0.5">
+            <p class="text-[11px] font-medium text-[#164835]/70 truncate">
+                {{ $produk->kategori?->nama_kategori ?? 'Buket Spesial' }}
+            </p>
+            @if ($produk->stok > 5)
+                <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full shrink-0">Stok: {{ $produk->stok }}</span>
+            @elseif ($produk->stok > 0)
+                <span class="text-[10px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full shrink-0">Sisa {{ $produk->stok }}</span>
+            @else
+                <span class="text-[10px] font-semibold text-red-700 bg-red-50 px-2 py-0.5 rounded-full shrink-0">Habis</span>
+            @endif
+        </div>
         <a href="{{ route('produk.show', $produk->slug) }}" class="block font-semibold text-sm text-[#162920] leading-snug line-clamp-2 min-h-[2.5rem] hover:text-[#0F3325]">
             {{ $produk->nama_produk }}
         </a>

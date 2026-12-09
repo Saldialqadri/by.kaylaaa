@@ -85,6 +85,13 @@ class CheckoutController extends Controller
             return redirect()->route('keranjang.index')->with('error', 'Keranjang belanja Anda kosong.');
         }
 
+        if ($validated['metode_pembayaran'] === Pembayaran::METODE_COD
+            && ! str_contains(strtolower($validated['kota_pengiriman']), 'makassar')) {
+            return back()->withErrors([
+                'metode_pembayaran' => 'Metode COD hanya berlaku untuk daerah Makassar.',
+            ])->withInput();
+        }
+
         $pesanan = DB::transaction(function () use ($validated, $pelanggan, $keranjang): ?Pesanan {
             $subtotal = 0;
             $lockedItems = [];

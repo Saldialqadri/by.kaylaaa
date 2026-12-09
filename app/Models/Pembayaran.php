@@ -58,9 +58,9 @@ class Pembayaran extends Model
     public static function metodeLabels(): array
     {
         return [
-            self::METODE_QRIS => 'QRIS (Gopay / All Bank)',
-            self::METODE_TRANSFER => 'Transfer Bank BCA / BRI / Mandiri',
-            self::METODE_COD => 'COD (Bayar di Tempat - Makassar)',
+            self::METODE_QRIS => 'QRIS',
+            self::METODE_TRANSFER => 'Transfer Bank',
+            self::METODE_COD => 'COD (Bayar di Tempat)',
         ];
     }
 

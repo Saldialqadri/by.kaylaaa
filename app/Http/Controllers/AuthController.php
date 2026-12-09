@@ -161,7 +161,45 @@ class AuthController extends Controller
             ]);
         }
 
-        return back()->with('success', 'Profil akun berhasil diperbarui.');
+        return back()->with('success', 'Informasi pribadi berhasil diperbarui.');
+    }
+
+    /**
+     * Memperbarui email, nomor telepon, dan kata sandi akun.
+     */
+    public function updateSecurity(Request $request): RedirectResponse
+    {
+        $user = Auth::user()->loadMissing(['pelanggan', 'penjual']);
+
+        $validated = $request->validate([
+            'email' => ['required', 'email', 'max:150', \Illuminate\Validation\Rule::unique('users', 'email')->ignore($user->id)],
+            'no_telepon' => ['required', 'string', 'min:9', 'max:30'],
+            'password' => ['nullable', 'string', 'min:8', 'confirmed'],
+        ], [
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'email.unique' => 'Email tersebut sudah digunakan akun lain.',
+            'no_telepon.required' => 'Nomor telepon wajib diisi.',
+            'no_telepon.min' => 'Nomor telepon minimal 9 digit.',
+            'password.min' => 'Kata sandi baru minimal 8 karakter.',
+            'password.confirmed' => 'Konfirmasi kata sandi baru tidak cocok.',
+        ]);
+
+        $user->update([
+            'email' => $validated['email'],
+            'no_telepon' => $validated['no_telepon'],
+            ...(! empty($validated['password']) ? ['password' => Hash::make($validated['password'])] : []),
+        ]);
+
+        if ($user->pelanggan !== null) {
+            $user->pelanggan->update(['no_telepon' => $validated['no_telepon']]);
+        }
+
+        if ($user->penjual !== null) {
+            $user->penjual->update(['no_whatsapp' => $validated['no_telepon']]);
+        }
+
+        return back()->with('success', 'Email, nomor telepon, dan kata sandi berhasil diperbarui.');
     }
 
     private function redirectAfterLogin(User $user): RedirectResponse

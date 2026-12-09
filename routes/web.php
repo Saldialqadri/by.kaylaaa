@@ -34,6 +34,7 @@ Route::middleware('auth')->group(function (): void {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/profil', [AuthController::class, 'profile'])->name('profile');
     Route::put('/profil', [AuthController::class, 'updateProfile'])->name('profile.update');
+    Route::put('/profil/keamanan', [AuthController::class, 'updateSecurity'])->name('profile.security');
 });
 
 // Pelanggan Routes
@@ -82,6 +83,7 @@ Route::prefix('dashboard')
         Route::middleware('role:admin')->group(function (): void {
             Route::get('/pengguna', [PenggunaController::class, 'index'])->name('pengguna.index');
             Route::patch('/pengguna/{user}', [PenggunaController::class, 'updateRoleStatus'])->name('pengguna.update');
+            Route::delete('/pengguna/{user}', [PenggunaController::class, 'destroy'])->name('pengguna.destroy');
             Route::get('/ulasan', [PenggunaController::class, 'ulasanIndex'])->name('ulasan.index');
             Route::patch('/ulasan/{ulasan}/toggle', [PenggunaController::class, 'toggleUlasan'])->name('ulasan.toggle');
             Route::delete('/ulasan/{ulasan}', [PenggunaController::class, 'destroyUlasan'])->name('ulasan.destroy');

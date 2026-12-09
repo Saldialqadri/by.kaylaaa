@@ -66,11 +66,14 @@
                         </div>
                     </label>
 
-                    <label class="flex items-start gap-3 p-4 rounded-2xl border border-[#E2DDD0] bg-[#FAF8F2] hover:border-[#0F3325] cursor-pointer">
-                        <input type="radio" name="metode_pembayaran" value="cod" @checked(old('metode_pembayaran') === 'cod') class="mt-1 accent-[#0F3325]">
+                    <label id="cod-option" class="flex items-start gap-3 p-4 rounded-2xl border border-[#E2DDD0] bg-[#FAF8F2] hover:border-[#0F3325] cursor-pointer transition">
+                        <input id="cod-radio" type="radio" name="metode_pembayaran" value="cod" @checked(old('metode_pembayaran') === 'cod') class="mt-1 accent-[#0F3325]">
                         <div>
-                            <p class="font-bold text-sm text-[#0F3325]">COD / Bayar di Tempat (Area Makassar)</p>
-                            <p class="text-xs text-gray-600 mt-0.5">Bayar tunai saat kurir tiba atau saat pengambilan langsung di Nipa-Nipa (Antang).</p>
+                            <div id="cod-text-wrap" class="transition">
+                                <p class="font-bold text-sm text-[#0F3325]">COD - Bayar di Tempat</p>
+                                <p class="text-xs text-gray-600 mt-0.5">Bayar tunai saat kurir tiba atau saat pengambilan langsung di Nipa-Nipa (Antang).</p>
+                            </div>
+                            <p id="cod-notice" class="hidden text-xs font-bold text-amber-700 mt-1.5">COD hanya berlaku untuk daerah Makassar.</p>
                         </div>
                     </label>
                 </div>
@@ -118,4 +121,43 @@
         </aside>
     </form>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const kotaInput = document.getElementById('checkout-kota');
+    const codOption = document.getElementById('cod-option');
+    const codRadio = document.getElementById('cod-radio');
+    const codTextWrap = document.getElementById('cod-text-wrap');
+    const codNotice = document.getElementById('cod-notice');
+    const qrisRadio = document.querySelector('input[name="metode_pembayaran"][value="qris"]');
+
+    if (!kotaInput || !codOption || !codRadio || !codNotice) return;
+
+    function toggleCodAvailability() {
+        const kota = (kotaInput.value || '').trim().toLowerCase();
+        const isMakassar = kota.includes('makassar');
+
+        if (isMakassar) {
+            codRadio.disabled = false;
+            codOption.classList.remove('bg-gray-100', 'cursor-not-allowed', 'pointer-events-none');
+            codOption.classList.add('bg-[#FAF8F2]', 'hover:border-[#0F3325]', 'cursor-pointer');
+            if (codTextWrap) codTextWrap.classList.remove('opacity-40', 'blur-[0.5px]');
+            codNotice.classList.add('hidden');
+        } else {
+            if (codRadio.checked && qrisRadio) {
+                qrisRadio.checked = true;
+            }
+            codRadio.disabled = true;
+            codOption.classList.add('bg-gray-100', 'cursor-not-allowed', 'pointer-events-none');
+            codOption.classList.remove('bg-[#FAF8F2]', 'hover:border-[#0F3325]', 'cursor-pointer');
+            if (codTextWrap) codTextWrap.classList.add('opacity-40', 'blur-[0.5px]');
+            codNotice.classList.remove('hidden');
+        }
+    }
+
+    toggleCodAvailability();
+    kotaInput.addEventListener('input', toggleCodAvailability);
+    kotaInput.addEventListener('change', toggleCodAvailability);
+});
+</script>
 @endsection

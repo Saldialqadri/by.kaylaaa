@@ -40,7 +40,11 @@ document.addEventListener('DOMContentLoaded', function () {
             }
             if (data && data.address && kotaInput) {
                 const city = data.address.city || data.address.town || data.address.county || '';
-                if (city) kotaInput.value = city;
+                if (city) {
+                    kotaInput.value = city;
+                    kotaInput.dispatchEvent(new Event('input', { bubbles: true }));
+                    kotaInput.dispatchEvent(new Event('change', { bubbles: true }));
+                }
             }
         } catch (e) {
             if (alamatInput) {

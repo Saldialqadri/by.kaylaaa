@@ -42,9 +42,13 @@
 
     <x-order-progress :pesanan="$pesanan" />
 
+    @php
+        $isSelesai = $pesanan->status_pesanan === \App\Models\Pesanan::STATUS_SELESAI;
+        $showAside = $isSelesai || empty($pesanan->pembayaran?->bukti_bayar);
+    @endphp
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {{-- Order Items & Shipping Info --}}
-        <div class="lg:col-span-2 space-y-5">
+        <div class="{{ $showAside ? 'lg:col-span-2 space-y-5' : 'lg:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-6 items-start' }}">
             <div class="bg-white rounded-3xl border border-[#ECE8DE] p-6 space-y-4">
                 <div class="flex items-center justify-between">
                     <h2 class="font-serif text-lg font-bold text-[#0F3325]">Rincian Item Buket</h2>
@@ -102,7 +106,18 @@
             </div>
         </div>
 
-        {{-- Payment Box (Hides QRIS & proof image once verified/lunas) --}}
+        {{-- Payment / Completion Box --}}
+        @if ($isSelesai)
+        <aside class="bg-white rounded-3xl border border-[#ECE8DE] p-6 space-y-4 h-fit">
+            <div class="bg-[#E8F3EC] border border-[#0F3325]/20 rounded-2xl p-5 space-y-2.5 text-xs text-[#0F3325]">
+                <p class="font-bold text-base">Pesanan Telah Selesai</p>
+                <p class="font-semibold text-sm text-emerald-800">Pembayaran Berhasil ({{ \App\Support\Format::rupiah($pesanan->total_harga) }})</p>
+                <p>Metode: <strong>{{ $pesanan->pembayaran?->labelMetode() }}</strong></p>
+                <p>Nomor Order: <strong>{{ $pesanan->kode_pesanan }}</strong></p>
+                <p class="text-[11px] text-[#0F3325]/80 pt-1">Terima kasih telah berbelanja di by.kaylaaa E.Craft!</p>
+            </div>
+        </aside>
+        @elseif ($showAside)
         <aside class="bg-white rounded-3xl border border-[#ECE8DE] p-6 space-y-5 h-fit">
             <div class="space-y-1">
                 <h2 class="font-serif text-xl font-bold text-[#0F3325]">Informasi Pembayaran</h2>
@@ -181,6 +196,7 @@
                 @endif
             @endif
         </aside>
+        @endif
     </div>
 </div>
 @endsection

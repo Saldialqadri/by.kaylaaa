@@ -56,6 +56,28 @@ class PenggunaController extends Controller
         return back()->with('success', 'Peran dan status pengguna "' . $user->name . '" berhasil diperbarui.');
     }
 
+    public function destroy(User $user): RedirectResponse
+    {
+        if (Auth::id() === $user->id) {
+            return back()->with('error', 'Anda tidak dapat menghapus akun Anda sendiri yang sedang aktif.');
+        }
+
+        $user->loadMissing(['pelanggan', 'penjual']);
+
+        if ($user->pelanggan !== null && $user->pelanggan->pesanan()->exists()) {
+            return back()->with('error', 'Pengguna "' . $user->name . '" tidak dapat dihapus karena masih memiliki riwayat pesanan. Silakan nonaktifkan status Aktif saja.');
+        }
+
+        if ($user->penjual !== null && $user->penjual->produk()->exists()) {
+            return back()->with('error', 'Pengguna "' . $user->name . '" tidak dapat dihapus karena masih memiliki produk terdaftar. Silakan nonaktifkan status Aktif saja.');
+        }
+
+        $nama = $user->name;
+        $user->delete();
+
+        return back()->with('success', 'Pengguna "' . $nama . '" berhasil dihapus.');
+    }
+
     public function ulasanIndex(Request $request): View
     {
         $query = Ulasan::query()->with(['produk', 'pelanggan'])->latest();
