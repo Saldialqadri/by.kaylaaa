@@ -150,8 +150,8 @@ class CheckoutController extends Controller
                 'kode_pembayaran' => 'PAY-' . now()->format('Ymd') . '-' . strtoupper(Str::random(5)),
                 'metode_pembayaran' => $validated['metode_pembayaran'],
                 'jumlah_bayar' => $total,
-                'status_pembayaran' => $isCod ? Pembayaran::STATUS_LUNAS : Pembayaran::STATUS_MENUNGGU,
-                'catatan_verifikasi' => $isCod ? 'COD (Bayar di Tempat) — langsung diproses.' : null,
+                'status_pembayaran' => Pembayaran::STATUS_MENUNGGU,
+                'catatan_verifikasi' => $isCod ? 'COD (Bayar di Tempat) — dibayar saat pesanan diterima.' : null,
             ]);
 
             $keranjang->detailKeranjang()->delete();

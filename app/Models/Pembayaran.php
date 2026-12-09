@@ -84,6 +84,10 @@ class Pembayaran extends Model
 
     public function labelStatus(): string
     {
+        if ($this->metode_pembayaran === self::METODE_COD && $this->status_pembayaran !== self::STATUS_LUNAS) {
+            return 'Bayar di Tempat (COD)';
+        }
+
         return self::statusLabels()[$this->status_pembayaran] ?? ucfirst($this->status_pembayaran);
     }
 

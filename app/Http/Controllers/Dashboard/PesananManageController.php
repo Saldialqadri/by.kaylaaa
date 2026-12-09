@@ -82,6 +82,19 @@ class PesananManageController extends Controller
             }
 
             $pesanan->update(['status_pesanan' => $newStatus]);
+
+            if ($newStatus === Pesanan::STATUS_SELESAI) {
+                $pesanan->loadMissing('pembayaran');
+                if ($pesanan->pembayaran !== null
+                    && $pesanan->pembayaran->metode_pembayaran === Pembayaran::METODE_COD
+                    && $pesanan->pembayaran->status_pembayaran !== Pembayaran::STATUS_LUNAS) {
+                    $pesanan->pembayaran->update([
+                        'status_pembayaran' => Pembayaran::STATUS_LUNAS,
+                        'verified_by' => Auth::id(),
+                        'verified_at' => now(),
+                    ]);
+                }
+            }
         });
 
         return back()->with('success', 'Status pesanan berhasil diperbarui menjadi "' . $pesanan->fresh()->labelStatus() . '".');

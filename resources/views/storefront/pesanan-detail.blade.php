@@ -5,14 +5,7 @@
 @section('content')
 @php
     $isLunas = $pesanan->pembayaran?->status_pembayaran === \App\Models\Pembayaran::STATUS_LUNAS;
-    $steps = [
-        'menunggu_pembayaran' => 'Menunggu Pembayaran',
-        'diproses' => 'Diproses',
-        'dikirim' => 'Dikirim',
-        'selesai' => 'Selesai',
-    ];
-    $keys = array_keys($steps);
-    $currentIndex = array_search($pesanan->status_pesanan, $keys, true);
+    $isCod = $pesanan->pembayaran?->metode_pembayaran === \App\Models\Pembayaran::METODE_COD;
 @endphp
 
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
@@ -21,7 +14,7 @@
             <a href="{{ route('pelanggan.pesanan.index') }}" class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white border border-[#E2DDD0] hover:border-[#0F3325] text-xs font-semibold text-[#0F3325] transition">
                 &larr; Kembali ke Pesanan Saya
             </a>
-            @if ($isLunas)
+            @if ($isLunas || $isCod)
                 <h1 class="font-serif text-2xl sm:text-3xl font-bold text-[#0F3325] mt-3">Nomor Order: {{ $pesanan->kode_pesanan }}</h1>
             @else
                 <h1 class="font-serif text-2xl sm:text-3xl font-bold text-[#0F3325] mt-3">Detail Tagihan Pembayaran</h1>
@@ -31,7 +24,7 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-            @if ($isLunas)
+            @if ($isLunas || $isCod)
                 <a href="{{ route('pelanggan.pesanan.invoice', $pesanan) }}" target="_blank" class="bg-[#0F3325] hover:bg-[#164835] text-white text-xs font-semibold px-5 py-2.5 rounded-full transition">
                     Cetak Invoice
                 </a>
@@ -47,37 +40,7 @@
         </div>
     </div>
 
-    {{-- Progressive Step-by-Step Status (Hides progress bar when Selesai) --}}
-    @if ($pesanan->status_pesanan === \App\Models\Pesanan::STATUS_SELESAI)
-        <div class="bg-[#E8F3EC] border border-[#0F3325]/25 text-[#0F3325] rounded-3xl p-5 flex items-center justify-between">
-            <div>
-                <p class="text-xs font-semibold uppercase tracking-wider">Status Pesanan</p>
-                <p class="font-serif text-xl font-bold mt-0.5">Pesanan Selesai</p>
-            </div>
-            <span class="px-4 py-1.5 rounded-full bg-[#0F3325] text-white text-xs font-bold">Selesai</span>
-        </div>
-    @else
-        <div class="bg-white rounded-3xl border border-[#ECE8DE] p-5 sm:p-6 space-y-3">
-            <p class="text-xs font-semibold uppercase tracking-wider text-gray-500">Progres Pesanan Saat Ini</p>
-            @if ($pesanan->status_pesanan === \App\Models\Pesanan::STATUS_DIBATALKAN)
-                <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-2xl text-sm font-semibold">
-                    Pesanan Dibatalkan
-                </div>
-            @else
-                <div class="flex flex-wrap gap-3">
-                    @foreach ($steps as $key => $label)
-                        @php $idx = array_search($key, $keys, true); @endphp
-                        @if ($currentIndex !== false && $idx <= $currentIndex)
-                            <div class="flex-1 min-w-[180px] rounded-2xl p-3.5 border {{ $idx === $currentIndex ? 'bg-[#0F3325] text-white border-[#0F3325]' : 'bg-[#E8EFEA] text-[#0F3325] border-[#D0DFD5]' }}">
-                                <p class="text-[11px] font-semibold opacity-80">Tahap {{ $idx + 1 }}</p>
-                                <p class="text-xs sm:text-sm font-bold mt-0.5">{{ $label }}</p>
-                            </div>
-                        @endif
-                    @endforeach
-                </div>
-            @endif
-        </div>
-    @endif
+    <x-order-progress :pesanan="$pesanan" />
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {{-- Order Items & Shipping Info --}}

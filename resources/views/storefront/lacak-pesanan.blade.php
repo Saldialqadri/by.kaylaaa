@@ -24,50 +24,19 @@
     @endif
 
     @if ($pesanan !== null)
-        @php
-            $steps = [
-                'menunggu_pembayaran' => 'Menunggu Bayar',
-                'diproses' => 'Diproses',
-                'dikirim' => 'Dikirim',
-                'selesai' => 'Selesai',
-            ];
-            $keys = array_keys($steps);
-            $currentIndex = array_search($pesanan->status_pesanan, $keys, true);
-        @endphp
+        <x-order-progress :pesanan="$pesanan" />
 
-        <div class="bg-white rounded-3xl border border-[#ECE8DE] p-6 sm:p-8 space-y-6">
+        <div class="bg-white rounded-3xl border border-[#ECE8DE] p-6 sm:p-8 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#F0ECE1] pb-4">
                 <div>
                     <p class="text-xs text-gray-500">Nomor Order</p>
                     <h2 class="text-lg font-bold text-[#0F3325]">{{ $pesanan->kode_pesanan }}</h2>
                     <p class="text-xs text-gray-500">{{ \App\Support\Format::tanggal($pesanan->tanggal_pesanan) }}</p>
                 </div>
-                <span class="px-4 py-1.5 rounded-full text-xs font-bold bg-[#E8EFEA] text-[#0F3325]">
-                    {{ $pesanan->labelStatus() }}
+                <span class="px-4 py-1.5 rounded-full text-xs font-bold bg-[#F6F4EE] border border-[#E2DDD0] text-[#0F3325]">
+                    {{ $pesanan->pembayaran?->labelMetode() ?? '-' }}
                 </span>
             </div>
-
-            @if ($pesanan->status_pesanan === 'dibatalkan')
-                <div class="bg-red-50 border border-red-200 text-red-700 p-4 rounded-xl text-sm font-medium">
-                    Pesanan ini telah dibatalkan.
-                </div>
-            @elseif ($pesanan->status_pesanan === 'selesai')
-                <div class="bg-[#E8F3EC] border border-[#0F3325]/25 text-[#0F3325] p-4 rounded-xl text-sm font-bold">
-                    Pesanan Selesai — Terima kasih telah berbelanja di by.kaylaaa E.Craft.
-                </div>
-            @else
-                <div class="flex flex-wrap gap-3">
-                    @foreach ($steps as $key => $label)
-                        @php $idx = array_search($key, $keys, true); @endphp
-                        @if ($currentIndex !== false && $idx <= $currentIndex)
-                            <div class="flex-1 min-w-[140px] rounded-2xl p-3.5 border {{ $idx === $currentIndex ? 'bg-[#0F3325] text-white border-[#0F3325]' : 'bg-[#E8EFEA] text-[#0F3325] border-[#D0DFD5]' }}">
-                                <p class="text-[11px] font-semibold opacity-80">Tahap {{ $idx + 1 }}</p>
-                                <p class="text-xs font-bold mt-0.5">{{ $label }}</p>
-                            </div>
-                        @endif
-                    @endforeach
-                </div>
-            @endif
 
             <div class="space-y-3">
                 <h3 class="text-sm font-bold text-[#0F3325]">Ringkasan Item</h3>

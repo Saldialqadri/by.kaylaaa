@@ -56,11 +56,14 @@
                         <span class="text-xs text-gray-500 ml-2">{{ \App\Support\Format::tanggal($pesanan->tanggal_pesanan) }}</span>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#F6F4EE] border border-[#E2DDD0] text-[#0F3325]">
+                            {{ strtoupper(str_replace('_', ' ', $pesanan->pembayaran?->metode_pembayaran ?? '-')) }}
+                        </span>
                         <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#E8EFEA] text-[#0F3325]">
                             {{ $pesanan->labelStatus() }}
                         </span>
                         <span class="px-3 py-1 rounded-full text-xs font-semibold {{ $pesanan->pembayaran?->status_pembayaran === 'lunas' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800' }}">
-                            Bayar: {{ $pesanan->pembayaran?->labelStatus() ?? '-' }}
+                            {{ $pesanan->pembayaran?->labelStatus() ?? '-' }}
                         </span>
                     </div>
                 </div>
@@ -77,7 +80,7 @@
                             <p class="text-base font-bold text-[#0F3325]">{{ \App\Support\Format::rupiah($pesanan->total_harga) }}</p>
                         </div>
                         <a href="{{ route('pelanggan.pesanan.show', $pesanan) }}" class="bg-[#0F3325] hover:bg-[#164835] text-white text-xs font-semibold px-4 py-2.5 rounded-full transition">
-                            Detail &amp; Pembayaran
+                            Lihat Detail
                         </a>
                         <a href="{{ route('pelanggan.pesanan.invoice', $pesanan) }}" target="_blank" class="border border-[#E2DDD0] hover:border-[#0F3325] text-[#0F3325] text-xs font-semibold px-4 py-2.5 rounded-full transition">
                             Cetak Invoice
