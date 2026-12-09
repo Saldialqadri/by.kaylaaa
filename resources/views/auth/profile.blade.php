@@ -90,6 +90,16 @@
             @csrf
             @method('PUT')
 
+            @if ($errors->hasAny(['email', 'no_telepon', 'password']))
+                <div class="bg-red-50 border border-red-200 text-red-700 rounded-xl px-4 py-3 text-xs space-y-1">
+                    @foreach (['email', 'no_telepon', 'password'] as $field)
+                        @foreach ($errors->get($field) as $err)
+                            <p>&bull; {{ $err }}</p>
+                        @endforeach
+                    @endforeach
+                </div>
+            @endif
+
             <div>
                 <label class="block text-xs font-semibold text-gray-600 mb-1">Email Akun *</label>
                 <input type="email" name="email" value="{{ old('email', $user->email) }}" required class="w-full bg-[#F6F4EE] border border-[#E2DDD0] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#0F3325]">
@@ -100,14 +110,18 @@
                 <input type="text" name="no_telepon" value="{{ old('no_telepon', $user->no_telepon) }}" required class="w-full bg-[#F6F4EE] border border-[#E2DDD0] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#0F3325]">
             </div>
 
+            <div id="pw-mismatch-alert" class="hidden bg-amber-50 border border-amber-300 text-amber-800 rounded-xl px-4 py-2.5 text-xs font-semibold">
+                Konfirmasi Password Baru tidak sama!!!
+            </div>
+
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label class="block text-xs font-semibold text-gray-600 mb-1">Password Baru (Opsional)</label>
-                    <input type="password" name="password" placeholder="Min. 8 karakter" class="w-full bg-[#F6F4EE] border border-[#E2DDD0] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#0F3325]">
+                    <input id="sec-password" type="password" name="password" placeholder="Min. 8 karakter" class="w-full bg-[#F6F4EE] border border-[#E2DDD0] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#0F3325]">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-gray-600 mb-1">Konfirmasi Password Baru</label>
-                    <input type="password" name="password_confirmation" placeholder="Ulangi password baru" class="w-full bg-[#F6F4EE] border border-[#E2DDD0] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#0F3325]">
+                    <input id="sec-password-confirm" type="password" name="password_confirmation" placeholder="Ulangi password baru" class="w-full bg-[#F6F4EE] border border-[#E2DDD0] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#0F3325]">
                 </div>
             </div>
 
@@ -122,4 +136,24 @@
         </form>
     </div>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const pw = document.getElementById('sec-password');
+    const pwc = document.getElementById('sec-password-confirm');
+    const alertBox = document.getElementById('pw-mismatch-alert');
+    if (!pw || !pwc || !alertBox) return;
+
+    function checkMatch() {
+        if (pwc.value.length > 0 && pw.value !== pwc.value) {
+            alertBox.classList.remove('hidden');
+        } else {
+            alertBox.classList.add('hidden');
+        }
+    }
+
+    pw.addEventListener('input', checkMatch);
+    pwc.addEventListener('input', checkMatch);
+});
+</script>
 @endsection
