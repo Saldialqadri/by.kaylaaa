@@ -187,7 +187,16 @@
                             <td class="py-3.5 px-4 font-bold text-[#1F2033] whitespace-nowrap">{{ \App\Support\Format::rupiah($trx->total_harga) }}</td>
                             <td class="py-3.5 px-4 text-xs whitespace-nowrap">{{ $trx->pembayaran?->labelMetode() }} ({{ $trx->pembayaran?->labelStatus() }})</td>
                             <td class="py-3.5 px-4 whitespace-nowrap">
-                                <span class="inline-block whitespace-nowrap px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#ECEBF5] text-[#4343B8]">{{ $trx->labelStatus() }}</span>
+                                @php
+                                    $statusBadge = match ($trx->status_pesanan) {
+                                        'dibatalkan' => 'bg-red-100 text-red-700 font-bold',
+                                        'selesai' => 'bg-emerald-100 text-emerald-800 font-semibold',
+                                        'dikirim' => 'bg-blue-100 text-blue-800 font-semibold',
+                                        'diproses' => 'bg-[#ECEBF5] text-[#4343B8] font-semibold',
+                                        default => 'bg-amber-100 text-amber-800 font-semibold',
+                                    };
+                                @endphp
+                                <span class="inline-block whitespace-nowrap px-2.5 py-0.5 rounded-full text-xs {{ $statusBadge }}">{{ $trx->labelStatus() }}</span>
                             </td>
                         </tr>
                     @empty
