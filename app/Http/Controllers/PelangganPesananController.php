@@ -75,18 +75,28 @@ class PelangganPesananController extends Controller
             'catatan_verifikasi' => null,
         ]);
 
-        return back()->with('success', 'Bukti pembayaran berhasil dikirim! Tim kami akan segera memverifikasi.');
+        return back()->with('success', 'Bukti pembayaran berhasil dikirim.');
     }
 
-    public function cancel(Pesanan $pesanan): RedirectResponse
+    public function cancel(Request $request, Pesanan $pesanan): RedirectResponse
     {
         $this->authorizeOwner($pesanan);
+        $pesanan->loadMissing('pembayaran');
 
-        if ($pesanan->status_pesanan !== Pesanan::STATUS_MENUNGGU_PEMBAYARAN) {
-            return back()->with('error', 'Pesanan hanya dapat dibatalkan saat masih menunggu pembayaran.');
+        if ($pesanan->pembayaran?->metode_pembayaran !== Pembayaran::METODE_COD) {
+            return back()->with('error', 'Pembatalan pesanan hanya berlaku untuk metode pembayaran COD.');
         }
 
-        DB::transaction(function () use ($pesanan): void {
+        if (! in_array($pesanan->status_pesanan, [Pesanan::STATUS_MENUNGGU_PEMBAYARAN, Pesanan::STATUS_DIPROSES], true)) {
+            return back()->with('error', 'Pesanan COD hanya dapat dibatalkan sebelum dikirim.');
+        }
+
+        $validated = $request->validate([
+            'alasan_pembatalan' => ['nullable', 'string', 'max:500'],
+        ]);
+        $alasan = trim((string) ($validated['alasan_pembatalan'] ?? ''));
+
+        DB::transaction(function () use ($pesanan, $alasan): void {
             $pesanan->load('detailPesanan.produk');
             foreach ($pesanan->detailPesanan as $detail) {
                 if ($detail->produk !== null) {
@@ -97,14 +107,19 @@ class PelangganPesananController extends Controller
                 }
             }
 
-            $pesanan->update(['status_pesanan' => Pesanan::STATUS_DIBATALKAN]);
+            $pesanan->update([
+                'status_pesanan' => Pesanan::STATUS_DIBATALKAN,
+            ]);
 
             if ($pesanan->pembayaran !== null) {
-                $pesanan->pembayaran->update(['status_pembayaran' => Pembayaran::STATUS_DITOLAK]);
+                $pesanan->pembayaran->update([
+                    'status_pembayaran' => Pembayaran::STATUS_DITOLAK,
+                    'catatan_verifikasi' => '[Dibatalkan oleh Pelanggan] Alasan: ' . ($alasan !== '' ? $alasan : 'Tidak ada keterangan'),
+                ]);
             }
         });
 
-        return back()->with('success', 'Pesanan berhasil dibatalkan dan stok produk telah dikembalikan.');
+        return back()->with('success', 'Pesanan berhasil dibatalkan.');
     }
 
     public function invoice(Pesanan $pesanan): View

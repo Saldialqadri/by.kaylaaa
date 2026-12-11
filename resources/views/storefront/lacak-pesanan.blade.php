@@ -24,9 +24,18 @@
     @endif
 
     @if ($pesanan !== null)
-        <x-order-progress :pesanan="$pesanan" />
+        @if ($pesanan->status_pesanan === \App\Models\Pesanan::STATUS_DIBATALKAN)
+            <div class="bg-red-50 border border-red-200 rounded-3xl p-6 space-y-2">
+                <h2 class="font-serif text-lg font-bold text-red-800">Pesanan Telah Dibatalkan</h2>
+                <p class="text-sm text-red-700">
+                    {{ $pesanan->pembayaran?->catatan_verifikasi ?: 'Pesanan ini telah dibatalkan.' }}
+                </p>
+            </div>
+        @else
+            <x-order-progress :pesanan="$pesanan" />
+        @endif
 
-        @if ($pesanan->status_pesanan !== \App\Models\Pesanan::STATUS_SELESAI)
+        @if (! in_array($pesanan->status_pesanan, [\App\Models\Pesanan::STATUS_SELESAI, \App\Models\Pesanan::STATUS_DIBATALKAN], true))
             @php
                 $metode = $pesanan->pembayaran?->metode_pembayaran;
                 $isLunas = $pesanan->pembayaran?->status_pembayaran === \App\Models\Pembayaran::STATUS_LUNAS;

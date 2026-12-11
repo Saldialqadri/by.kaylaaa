@@ -41,6 +41,6 @@ class UlasanController extends Controller
 
         $produk->recalculateRating();
 
-        return back()->with('success', 'Terima kasih! Ulasan Anda untuk "' . $produk->nama_produk . '" telah disimpan.');
+        return back()->with('success', 'Ulasan berhasil disimpan.');
     }
 }

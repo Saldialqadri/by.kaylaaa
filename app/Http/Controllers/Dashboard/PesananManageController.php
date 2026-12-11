@@ -60,6 +60,7 @@ class PesananManageController extends Controller
 
         $validated = $request->validate([
             'status_pesanan' => ['required', Rule::in(array_keys(Pesanan::statusLabels()))],
+            'alasan_pembatalan' => ['nullable', 'string', 'max:500'],
         ], [
             'status_pesanan.required' => 'Status pesanan wajib dipilih.',
             'status_pesanan.in' => 'Status pesanan tidak valid.',
@@ -67,8 +68,16 @@ class PesananManageController extends Controller
 
         $newStatus = $validated['status_pesanan'];
         $oldStatus = $pesanan->status_pesanan;
+        $alasan = trim((string) ($validated['alasan_pembatalan'] ?? ''));
 
-        DB::transaction(function () use ($pesanan, $newStatus, $oldStatus): void {
+        if ($newStatus === Pesanan::STATUS_DIBATALKAN) {
+            $pesanan->loadMissing('pembayaran');
+            if ($pesanan->pembayaran?->metode_pembayaran !== Pembayaran::METODE_COD) {
+                return back()->with('error', 'Pembatalan pesanan hanya berlaku untuk metode pembayaran COD.');
+            }
+        }
+
+        DB::transaction(function () use ($pesanan, $newStatus, $oldStatus, $alasan): void {
             if ($newStatus === Pesanan::STATUS_DIBATALKAN && $oldStatus !== Pesanan::STATUS_DIBATALKAN) {
                 $pesanan->load('detailPesanan.produk');
                 foreach ($pesanan->detailPesanan as $detail) {
@@ -82,6 +91,17 @@ class PesananManageController extends Controller
             }
 
             $pesanan->update(['status_pesanan' => $newStatus]);
+
+            if ($newStatus === Pesanan::STATUS_DIBATALKAN) {
+                $pesanan->loadMissing('pembayaran');
+                if ($pesanan->pembayaran !== null) {
+                    $actor = Auth::user()->isAdmin() ? 'Admin' : 'Penjual';
+                    $pesanan->pembayaran->update([
+                        'status_pembayaran' => Pembayaran::STATUS_DITOLAK,
+                        'catatan_verifikasi' => '[Dibatalkan oleh ' . $actor . '] Alasan: ' . ($alasan !== '' ? $alasan : 'Tidak ada keterangan'),
+                    ]);
+                }
+            }
 
             if ($newStatus === Pesanan::STATUS_SELESAI) {
                 $pesanan->loadMissing('pembayaran');
@@ -97,7 +117,7 @@ class PesananManageController extends Controller
             }
         });
 
-        return back()->with('success', 'Status pesanan berhasil diperbarui menjadi "' . $pesanan->fresh()->labelStatus() . '".');
+        return back()->with('success', 'Status pesanan berhasil diperbarui.');
     }
 
     public function verifikasiPembayaran(Request $request, Pesanan $pesanan): RedirectResponse

@@ -100,7 +100,7 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('home')->with('success', 'Selamat datang di by.kaylaaa E.Craft! Akun Anda berhasil dibuat.');
+        return redirect()->route('home')->with('success', 'Akun berhasil dibuat.');
     }
 
     public function logout(Request $request): RedirectResponse
@@ -109,7 +109,7 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('home')->with('success', 'Anda telah keluar dari akun.');
+        return redirect()->route('home')->with('success', 'Berhasil keluar.');
     }
 
     public function profile(): View
@@ -161,7 +161,7 @@ class AuthController extends Controller
             ]);
         }
 
-        return back()->with('success', 'Informasi pribadi berhasil diperbarui.');
+        return back()->with('success', 'Profil berhasil diperbarui.');
     }
 
     /**
@@ -199,7 +199,7 @@ class AuthController extends Controller
             $user->penjual->update(['no_whatsapp' => $validated['no_telepon']]);
         }
 
-        return back()->with('success', 'Email, nomor telepon, dan kata sandi berhasil diperbarui.');
+        return back()->with('success', 'Email & password berhasil diperbarui.');
     }
 
     private function redirectAfterLogin(User $user): RedirectResponse

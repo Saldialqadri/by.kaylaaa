@@ -178,7 +178,7 @@ class HomeController extends Controller
             ['subscribed_at' => now()]
         );
 
-        return back()->with('success', 'Terima kasih! Email Anda telah terdaftar untuk info promo & koleksi buket terbaru.');
+        return back()->with('success', 'Email berhasil didaftarkan.');
     }
 
     /**

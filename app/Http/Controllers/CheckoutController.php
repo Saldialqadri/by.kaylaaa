@@ -173,6 +173,6 @@ class CheckoutController extends Controller
 
         return redirect()
             ->route('pelanggan.pesanan.show', $pesanan)
-            ->with('success', 'Pesanan ' . $pesanan->kode_pesanan . ' berhasil dibuat! Silakan selesaikan pembayaran.');
+            ->with('success', 'Pesanan berhasil dibuat.');
     }
 }

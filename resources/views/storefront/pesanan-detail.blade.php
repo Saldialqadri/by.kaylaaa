@@ -29,26 +29,39 @@
                     Cetak Invoice
                 </a>
             @endif
-            @if ($pesanan->status_pesanan === \App\Models\Pesanan::STATUS_MENUNGGU_PEMBAYARAN)
-                <form method="POST" action="{{ route('pelanggan.pesanan.cancel', $pesanan) }}" onsubmit="return confirm('Batalkan pesanan ini? Stok produk akan dikembalikan.');">
-                    @csrf
-                    <button type="submit" class="bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold px-4 py-2.5 rounded-full border border-red-200 transition cursor-pointer">
+            @if (in_array($pesanan->status_pesanan, [\App\Models\Pesanan::STATUS_MENUNGGU_PEMBAYARAN, \App\Models\Pesanan::STATUS_DIPROSES], true))
+                @if ($isCod)
+                    <button type="button" onclick="document.getElementById('cancel-modal-customer').classList.remove('hidden')" class="bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-4 py-2.5 rounded-full transition cursor-pointer shadow-xs">
                         Batalkan Pesanan
                     </button>
-                </form>
+                @else
+                    <button type="button" disabled class="bg-gray-100 text-gray-400 text-xs font-semibold px-4 py-2.5 rounded-full border border-gray-200 opacity-60 blur-[0.3px] cursor-not-allowed">
+                        Batalkan Pesanan (Hanya COD)
+                    </button>
+                @endif
             @endif
         </div>
     </div>
 
-    <x-order-progress :pesanan="$pesanan" />
-
     @php
+        $isDibatalkan = $pesanan->status_pesanan === \App\Models\Pesanan::STATUS_DIBATALKAN;
         $isSelesai = $pesanan->status_pesanan === \App\Models\Pesanan::STATUS_SELESAI;
-        $showAside = $isSelesai || empty($pesanan->pembayaran?->bukti_bayar);
+        $showAside = ! $isDibatalkan && ($isSelesai || empty($pesanan->pembayaran?->bukti_bayar));
     @endphp
+
+    @if ($isDibatalkan)
+        <div class="bg-red-50 border border-red-200 rounded-3xl p-6 space-y-2">
+            <h2 class="font-serif text-lg font-bold text-red-800">Pesanan Telah Dibatalkan</h2>
+            <p class="text-sm text-red-700">
+                {{ $pesanan->pembayaran?->catatan_verifikasi ?: 'Pesanan ini telah dibatalkan.' }}
+            </p>
+        </div>
+    @else
+        <x-order-progress :pesanan="$pesanan" />
+    @endif
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {{-- Order Items & Shipping Info --}}
-        <div class="{{ $showAside ? 'lg:col-span-2 space-y-5' : 'lg:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-6 items-start' }}">
+        <div class="{{ $isDibatalkan ? 'lg:col-span-3 max-w-3xl mx-auto w-full' : ($showAside ? 'lg:col-span-2 space-y-5' : 'lg:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-6 items-start') }}">
             <div class="bg-white rounded-3xl border border-[#ECE8DE] p-6 space-y-4">
                 <div class="flex items-center justify-between">
                     <h2 class="font-serif text-lg font-bold text-[#0F3325]">Rincian Item Buket</h2>
@@ -96,14 +109,16 @@
                 </div>
             </div>
 
-            <div class="bg-white rounded-3xl border border-[#ECE8DE] p-6 space-y-2 text-sm">
-                <h2 class="font-serif text-lg font-bold text-[#0F3325]">Informasi Pengiriman</h2>
-                <p><strong>Penerima:</strong> {{ $pesanan->nama_penerima }} ({{ $pesanan->telepon_penerima }})</p>
-                <p><strong>Alamat:</strong> {{ $pesanan->alamat_pengiriman }}, {{ $pesanan->kota_pengiriman }}</p>
-                @if ($pesanan->catatan_pembeli)
-                    <p><strong>Catatan Pembeli:</strong> {{ $pesanan->catatan_pembeli }}</p>
-                @endif
-            </div>
+            @if (! $isDibatalkan)
+                <div class="bg-white rounded-3xl border border-[#ECE8DE] p-6 space-y-2 text-sm">
+                    <h2 class="font-serif text-lg font-bold text-[#0F3325]">Informasi Pengiriman</h2>
+                    <p><strong>Penerima:</strong> {{ $pesanan->nama_penerima }} ({{ $pesanan->telepon_penerima }})</p>
+                    <p><strong>Alamat:</strong> {{ $pesanan->alamat_pengiriman }}, {{ $pesanan->kota_pengiriman }}</p>
+                    @if ($pesanan->catatan_pembeli)
+                        <p><strong>Catatan Pembeli:</strong> {{ $pesanan->catatan_pembeli }}</p>
+                    @endif
+                </div>
+            @endif
         </div>
 
         {{-- Payment / Completion Box --}}
@@ -199,4 +214,29 @@
         @endif
     </div>
 </div>
+
+@if ($isCod && in_array($pesanan->status_pesanan, [\App\Models\Pesanan::STATUS_MENUNGGU_PEMBAYARAN, \App\Models\Pesanan::STATUS_DIPROSES], true))
+    <div id="cancel-modal-customer" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="this.classList.add('hidden')">
+        <div class="relative max-w-md w-full bg-white rounded-3xl border border-[#ECE8DE] p-6 shadow-2xl space-y-4" onclick="event.stopPropagation()">
+            <div class="flex items-start justify-between gap-3 border-b border-[#F0ECE1] pb-3">
+                <div>
+                    <h3 class="font-serif text-lg font-bold text-[#0F3325]">Konfirmasi Pembatalan Pesanan</h3>
+                    <p class="text-xs text-gray-500 mt-0.5">Pesanan {{ $pesanan->kode_pesanan }} akan dibatalkan &amp; stok dikembalikan.</p>
+                </div>
+                <button type="button" onclick="document.getElementById('cancel-modal-customer').classList.add('hidden')" class="px-3 py-1 rounded-full bg-gray-100 hover:bg-gray-200 text-xs font-semibold cursor-pointer">Tutup</button>
+            </div>
+            <form method="POST" action="{{ route('pelanggan.pesanan.cancel', $pesanan) }}" class="space-y-4">
+                @csrf
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1">Alasan Pembatalan *</label>
+                    <textarea name="alasan_pembatalan" rows="3" required placeholder="Tuliskan alasan Anda membatalkan pesanan..." class="w-full bg-[#F6F4EE] border border-[#E2DDD0] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0F3325]"></textarea>
+                </div>
+                <div class="flex items-center justify-end gap-2">
+                    <button type="button" onclick="document.getElementById('cancel-modal-customer').classList.add('hidden')" class="px-4 py-2 rounded-full bg-[#F6F4EE] hover:bg-[#ECE8DE] text-xs font-semibold text-gray-700 cursor-pointer">Batal</button>
+                    <button type="submit" class="px-5 py-2 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs font-semibold cursor-pointer transition">Konfirmasi Batalkan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+@endif
 @endsection

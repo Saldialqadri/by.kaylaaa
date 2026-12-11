@@ -56,15 +56,21 @@
                         <span class="text-xs text-gray-500 ml-2">{{ \App\Support\Format::tanggal($pesanan->tanggal_pesanan) }}</span>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#F6F4EE] border border-[#E2DDD0] text-[#0F3325]">
-                            {{ strtoupper(str_replace('_', ' ', $pesanan->pembayaran?->metode_pembayaran ?? '-')) }}
-                        </span>
-                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#E8EFEA] text-[#0F3325]">
-                            {{ $pesanan->labelStatus() }}
-                        </span>
-                        <span class="px-3 py-1 rounded-full text-xs font-semibold {{ $pesanan->pembayaran?->status_pembayaran === 'lunas' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800' }}">
-                            {{ $pesanan->pembayaran?->labelStatus() ?? '-' }}
-                        </span>
+                        @if ($pesanan->status_pesanan === \App\Models\Pesanan::STATUS_DIBATALKAN)
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-700">
+                                Dibatalkan
+                            </span>
+                        @else
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#F6F4EE] border border-[#E2DDD0] text-[#0F3325]">
+                                {{ strtoupper(str_replace('_', ' ', $pesanan->pembayaran?->metode_pembayaran ?? '-')) }}
+                            </span>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#E8EFEA] text-[#0F3325]">
+                                {{ $pesanan->labelStatus() }}
+                            </span>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold {{ $pesanan->pembayaran?->status_pembayaran === 'lunas' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800' }}">
+                                {{ $pesanan->pembayaran?->labelStatus() ?? '-' }}
+                            </span>
+                        @endif
                     </div>
                 </div>
 

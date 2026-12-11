@@ -62,19 +62,33 @@
                             </td>
                             <td class="py-3.5 px-4 font-bold text-[#1F2033] whitespace-nowrap">{{ \App\Support\Format::rupiah($ord->total_harga) }}</td>
                             <td class="py-3.5 px-4 whitespace-nowrap">
-                                <span class="inline-block whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-[#F3F2FA] text-[#5B5BD6]">
-                                    {{ $metodeShort }}
-                                </span>
+                                @if ($ord->status_pesanan === \App\Models\Pesanan::STATUS_DIBATALKAN)
+                                    <span class="text-xs text-gray-400">-</span>
+                                @else
+                                    <span class="inline-block whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-[#F3F2FA] text-[#5B5BD6]">
+                                        {{ $metodeShort }}
+                                    </span>
+                                @endif
                             </td>
                             <td class="py-3.5 px-4 whitespace-nowrap">
-                                <span class="inline-block whitespace-nowrap px-3 py-1 rounded-full text-xs font-semibold {{ $ord->pembayaran?->status_pembayaran === 'lunas' ? 'bg-emerald-100 text-emerald-800' : ($ord->pembayaran?->status_pembayaran === 'menunggu_verifikasi' ? 'bg-blue-100 text-blue-800' : 'bg-amber-100 text-amber-800') }}">
-                                    {{ $ord->pembayaran?->labelStatus() ?? '-' }}
-                                </span>
+                                @if ($ord->status_pesanan === \App\Models\Pesanan::STATUS_DIBATALKAN)
+                                    <span class="text-xs text-gray-400">-</span>
+                                @else
+                                    <span class="inline-block whitespace-nowrap px-3 py-1 rounded-full text-xs font-semibold {{ $ord->pembayaran?->status_pembayaran === 'lunas' ? 'bg-emerald-100 text-emerald-800' : ($ord->pembayaran?->status_pembayaran === 'menunggu_verifikasi' ? 'bg-blue-100 text-blue-800' : 'bg-amber-100 text-amber-800') }}">
+                                        {{ $ord->pembayaran?->labelStatus() ?? '-' }}
+                                    </span>
+                                @endif
                             </td>
                             <td class="py-3.5 px-4 whitespace-nowrap">
-                                <span class="inline-block whitespace-nowrap px-3 py-1 rounded-full text-xs font-semibold bg-[#ECEBF5] text-[#4343B8]">
-                                    {{ $ord->labelStatus() }}
-                                </span>
+                                @if ($ord->status_pesanan === \App\Models\Pesanan::STATUS_DIBATALKAN)
+                                    <span class="inline-block whitespace-nowrap px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-700">
+                                        Dibatalkan
+                                    </span>
+                                @else
+                                    <span class="inline-block whitespace-nowrap px-3 py-1 rounded-full text-xs font-semibold bg-[#ECEBF5] text-[#4343B8]">
+                                        {{ $ord->labelStatus() }}
+                                    </span>
+                                @endif
                             </td>
                             <td class="py-3.5 px-4 text-right whitespace-nowrap">
                                 <div class="inline-flex items-center gap-1.5">
