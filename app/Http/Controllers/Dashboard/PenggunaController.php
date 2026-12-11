@@ -72,8 +72,16 @@ class PenggunaController extends Controller
             return back()->with('error', 'Pengguna "' . $user->name . '" tidak dapat dihapus karena masih memiliki produk terdaftar. Silakan nonaktifkan status Aktif saja.');
         }
 
+        $produkIds = $user->pelanggan !== null
+            ? $user->pelanggan->ulasan()->pluck('produk_id')->unique()->all()
+            : [];
+
         $nama = $user->name;
         $user->delete();
+
+        if (! empty($produkIds)) {
+            \App\Models\Produk::query()->whereIn('id', $produkIds)->get()->each->recalculateRating();
+        }
 
         return back()->with('success', 'Pengguna "' . $nama . '" berhasil dihapus.');
     }

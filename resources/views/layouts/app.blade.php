@@ -190,13 +190,10 @@
     </header>
 
     {{-- Alerts / Flash Messages --}}
-    @if (session('success') || session('error') || $errors->any())
+    <x-flash-popup />
+
+    @if (session('error') || $errors->any())
         <div class="no-print max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 mt-4 space-y-2">
-            @if (session('success'))
-                <div class="bg-[#E8F3EC] border border-[#0F3325]/25 text-[#0F3325] px-4 py-3 rounded-xl text-sm flex items-center justify-between">
-                    <span>{{ session('success') }}</span>
-                </div>
-            @endif
             @if (session('error'))
                 <div class="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-xl text-sm">
                     {{ session('error') }}

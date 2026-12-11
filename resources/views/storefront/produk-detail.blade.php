@@ -181,7 +181,7 @@
     <section class="bg-white rounded-3xl border border-[#ECE8DE] p-6 sm:p-8 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-                <h2 class="font-serif text-2xl font-bold text-[#0F3325]">Ulasan Pelanggan ({{ $produk->jumlah_ulasan }})</h2>
+                <h2 class="font-serif text-2xl font-bold text-[#0F3325]">Ulasan Pelanggan ({{ $ulasanList->total() }})</h2>
                 <p class="text-sm text-gray-500">Rating rata-rata {{ number_format($produk->rating_rata, 1) }} dari 5.0 bintang</p>
             </div>
         </div>

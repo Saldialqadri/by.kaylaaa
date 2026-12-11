@@ -14,6 +14,8 @@
 </head>
 <body class="min-h-screen bg-gradient-to-br from-[#B8B9D9] via-[#9D9DC2] to-[#8C8CB3] text-[#1F2033] antialiased flex flex-col lg:flex-row">
 
+    <x-flash-popup />
+
     {{-- Slim Glass Icon Sidebar (Desktop >= lg) --}}
     <aside class="no-print hidden lg:flex flex-col items-center justify-between w-20 bg-white/20 backdrop-blur-xl border-r border-white/25 py-6 shrink-0 sticky top-0 h-screen">
         <div class="flex flex-col items-center gap-7">
@@ -124,13 +126,8 @@
         </header>
 
         {{-- Flash & Validation Errors --}}
-        @if (session('success') || session('error') || $errors->any())
+        @if (session('error') || $errors->any())
             <div class="no-print max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 pt-2 space-y-2">
-                @if (session('success'))
-                    <div class="bg-white/95 border border-emerald-200 text-emerald-900 px-4 py-3 rounded-2xl text-sm shadow-sm">
-                        {{ session('success') }}
-                    </div>
-                @endif
                 @if (session('error'))
                     <div class="bg-white/95 border border-red-200 text-red-800 px-4 py-3 rounded-2xl text-sm shadow-sm">
                         {{ session('error') }}
